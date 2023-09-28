@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    // Start is called before the first frame update
-
     private float enemyHp = 5.0f;
     private float enemyAttack = 5.0f;
     public int enemyType; // 1:close, 2:far, 3:boss
@@ -21,7 +19,7 @@ public class Enemy : MonoBehaviour
     private GameObject player;
     public GameObject enemyProjectile;
 
-
+    // Start is called before the first frame update
     void Start()
     {
         player = GameObject.Find("Player");
