@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 812738479037526216}
   - component: {fileID: 812738479037526229}
   - component: {fileID: 5007974451648013374}
+  - component: {fileID: 720747916222528049}
   m_Layer: 0
   m_Name: Enemy1
   m_TagString: Enemy
@@ -135,16 +136,28 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.012842894, y: -0.038529307}
+  m_Offset: {x: -0.003026247, y: -0.016529024}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.8991189, y: 0.84774584}
+  m_Size: {x: 0.9054322, y: 1.0032723}
   m_EdgeRadius: 0
+--- !u!114 &720747916222528049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812738479037526217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc28041f0ac8732418fcbff31c76f500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

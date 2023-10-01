@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f; // Adjust this to control the player's movement speed.
-    private float speed = 5.0f;
+    public float speed = 5.0f;
 
 
     private Rigidbody2D rb;

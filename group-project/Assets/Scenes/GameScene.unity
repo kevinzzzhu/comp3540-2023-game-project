@@ -214,10 +214,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 812738479037526216, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
-      propertyPath: enemyType
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 812738479037526217, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
       propertyPath: m_Name
       value: Enemy1
@@ -266,22 +262,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5007974451648013374, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
-      propertyPath: m_Size.x
-      value: 0.75364923
-      objectReference: {fileID: 0}
-    - target: {fileID: 5007974451648013374, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
-      propertyPath: m_Size.y
-      value: 0.72305775
-      objectReference: {fileID: 0}
-    - target: {fileID: 5007974451648013374, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.0028116703
-      objectReference: {fileID: 0}
-    - target: {fileID: 5007974451648013374, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.016529024
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
 --- !u!1001 &1612100811510232570
@@ -297,15 +277,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1612100812836253525, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.163
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1612100812836253525, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.51713896
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1612100812836253525, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.3455453
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1612100812836253525, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -352,22 +332,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8696454275561669276, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
-      propertyPath: m_Size.x
-      value: 1.02847
-      objectReference: {fileID: 0}
-    - target: {fileID: -8696454275561669276, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
-      propertyPath: m_Size.y
-      value: 0.92951274
-      objectReference: {fileID: 0}
-    - target: {fileID: -8696454275561669276, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.008329868
-      objectReference: {fileID: 0}
-    - target: {fileID: -8696454275561669276, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.008329153
-      objectReference: {fileID: 0}
     - target: {fileID: 2153438316475742725, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
       propertyPath: m_Name
       value: Enemy2
