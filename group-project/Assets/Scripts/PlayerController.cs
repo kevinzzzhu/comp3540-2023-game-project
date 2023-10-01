@@ -5,12 +5,23 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f; // Adjust this to control the player's movement speed.
+    private float speed = 5.0f;
+
 
     private Rigidbody2D rb;
+
+    public GameObject playerProjectile;
+
+
+
+
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        InvokeRepeating("SpawnAttack", 5, speed);
+
     }
 
     // Update is called once per frame
@@ -38,5 +49,15 @@ public class PlayerController : MonoBehaviour
             transform.localScale = new Vector3(1f, 1f, 1f);
         }
     }
+
+
+    void SpawnAttack()
+    {
+        // Generate enemy attack
+        Instantiate(playerProjectile, transform.position, transform.rotation);
+
+    }
+
+
 
 }
