@@ -8,7 +8,8 @@ public class MovePlayerBullet : MonoBehaviour
     private float nearestDiatance = 100000;
     public GameObject nearestEnemy;
     private Rigidbody2D rb;
-    //private GameObject player;
+    private PlayerController playerVar;
+    public GameObject goldObject;
 
     private float speed = 5.0f;
 
@@ -17,6 +18,7 @@ public class MovePlayerBullet : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        playerVar = GameObject.Find("Player").GetComponent<PlayerController>();
 
         // Find all enemies
         allEnemy = GameObject.FindGameObjectsWithTag("Enemy");
@@ -48,9 +50,21 @@ public class MovePlayerBullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Destroy bullet when hit enemy
         if (collision.CompareTag("Enemy"))
         {
+            // Destroy enemy when hp turns 0
+            Enemy enemy = collision.GetComponent<Enemy>();
+            enemy.enemyHp -= playerVar.playerAttack;
+            if (enemy.enemyHp <= 0)
+            {
+                Destroy(collision.gameObject);
+
+                // Add exp and instantiate gold
+                playerVar.exp += 50;
+                Instantiate(goldObject, transform.position, transform.rotation);
+            }
+
+            // Destroy bullet when hit enemy
             Destroy(gameObject);
         }
     }

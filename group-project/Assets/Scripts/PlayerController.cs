@@ -1,16 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
+using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f; // Adjust this to control the player's movement speed.
     public float speed = 5.0f;
+    public float hp = 100;
+    public float level = 1;
+    public float exp = 0;
+    public float playerAttack = 5;
+    private float gold = 0;
 
 
     private Rigidbody2D rb;
-
     public GameObject playerProjectile;
+
+
+
+    public TextMeshProUGUI hpText;
+    public TextMeshProUGUI levelText;
+    public TextMeshProUGUI goldText;
 
 
 
@@ -48,6 +62,14 @@ public class PlayerController : MonoBehaviour
             // Flip the player sprite to face right.
             transform.localScale = new Vector3(1f, 1f, 1f);
         }
+
+        // Update hp, level, gold
+        hpText.text = "HP: " + hp;
+        LevelCalculator();
+        levelText.text = "Level" + level + ": " + exp + "/" + level*50;
+        goldText.text = "Gold: " + gold;
+
+
     }
 
 
@@ -59,5 +81,26 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        // Increase gold when hit
+        if (collision.CompareTag("Gold"))
+        {
+            gold += 5;
+            Destroy(collision.gameObject);
+        }
+    }
+
+
+    private void LevelCalculator()
+    {
+        // Calculate level and exp
+        float need = level * 50;
+        if (exp >= need)
+        {
+            level += 1;
+            exp -= need;
+        }
+    }
 
 }

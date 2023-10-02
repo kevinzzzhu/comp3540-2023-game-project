@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    private float enemyHp = 5.0f;
-    private float enemyAttack = 5.0f;
+    public float enemyHp = 10.0f;
+    public float enemyAttack = 5.0f;
+    public float enemyBulletAttack = 5.0f;
     public int enemyType; // 1:close, 2:far, 3:boss
     private float enemyRange = 20.0f;
     private float enemySpeed = 2.0f;
@@ -17,12 +18,14 @@ public class Enemy : MonoBehaviour
     private float spawnInterval = 3.0f;
 
     private GameObject player;
+    private PlayerController playerVar;
     public GameObject enemyProjectile;
 
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.Find("Player");
+        playerVar = player.GetComponent<PlayerController>();
 
         if (enemyType == 2)
         {
@@ -72,6 +75,15 @@ public class Enemy : MonoBehaviour
         // Generate random destination
         destination = new Vector2(Random.Range(-xRange, xRange), Random.Range(-yRange, yRange));
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            playerVar.hp -= enemyAttack;
+        }
+    }
+
 
 
 }

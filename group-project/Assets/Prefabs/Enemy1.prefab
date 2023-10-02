@@ -100,6 +100,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40f1382780b33f142844be929c0ce3f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyHp: 10
+  enemyAttack: 5
+  enemyBulletAttack: 5
   enemyType: 1
   enemyProjectile: {fileID: 323413830273531561, guid: a02f9a83375a9eb48b550ae5d9994c38, type: 3}
 --- !u!95 &812738479037526229
