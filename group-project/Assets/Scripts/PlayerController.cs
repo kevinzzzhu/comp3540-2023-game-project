@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5.0f; // Adjust this to control the player's movement speed.
     public float speed = 5.0f;
+    public float maxHp = 100.0f;
     public float hp = 100.0f;
     public float level = 1f;
     public float exp = 0f;
@@ -18,7 +19,7 @@ public class PlayerController : MonoBehaviour
     private float gold = 0f;
 
 
-    private Rigidbody2D rb;
+    public Rigidbody2D rb;
     public GameObject playerProjectile;
 
 
@@ -27,6 +28,7 @@ public class PlayerController : MonoBehaviour
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI goldText;
     public HealthBarTopLeftUI healthBar;
+    public HealthBarTopLeftUI healthBarCharacter;
 
 
 
@@ -35,7 +37,8 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         // Set max hp of health bar
-        healthBar.SetMaxHealth((int)Math.Round(hp));
+        healthBar.SetMaxHealth((int)Math.Round(maxHp));
+        healthBarCharacter.SetMaxHealth((int)Math.Round(maxHp));
         rb = GetComponent<Rigidbody2D>();
 
         InvokeRepeating("SpawnAttack", 5, speed);
@@ -68,9 +71,9 @@ public class PlayerController : MonoBehaviour
         }
 
         // Update hp, level, gold
-        // TODO: put the text into the health bar
-        hpText.text = "HP: " + hp;
+        hpText.text = hp + " / " + maxHp;
         healthBar.SetHealth((int) Math.Round(hp));
+        healthBarCharacter.SetHealth((int) Math.Round(hp));
         LevelCalculator();
         levelText.text = "Level" + level + ": " + exp + "/" + level*50;
         goldText.text = "Gold: " + gold;

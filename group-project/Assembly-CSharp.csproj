@@ -60,14 +60,14 @@
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\CameraFollow.cs" />
+    <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
     <Compile Include="Assets\Scripts\DestroyOutOfBound.cs" />
     <Compile Include="Assets\Scripts\MoveEnemyBullet.cs" />
-    <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\HealthBarController.cs" />
+    <Compile Include="Assets\Scripts\FloorManager.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon\WeaponRarity.cs" />
-    <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\PlayerStats.cs" />
-    <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\HealthBarHUDTester.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -80,7 +80,6 @@
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
-    <None Include="Assets\AssetStore\UI\HealthHeartSystem\readme.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />

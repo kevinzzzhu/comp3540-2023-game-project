@@ -4,14 +4,16 @@ using UnityEngine;
 
 public class RemainOutOfBound : MonoBehaviour
 {
+    public GameManager gameManager;
 
-    private float xRange = 13.4f;
-    private float yRange = 4.3f;
+    private float xRange;
+    private float yRange;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        xRange = (20 - gameManager.difficulty - 2) / 2;
+        yRange = (20 - gameManager.difficulty - 2) / 2;
     }
 
     // Update is called once per frame

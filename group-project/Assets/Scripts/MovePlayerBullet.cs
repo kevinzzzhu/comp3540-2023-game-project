@@ -36,10 +36,12 @@ public class MovePlayerBullet : MonoBehaviour
 
 
         // Move towards nearest enemy
-        rb = GetComponent<Rigidbody2D>();
-        Vector2 direction = nearestEnemy.transform.position - transform.position;
-        rb.velocity = direction.normalized * speed;
-
+        if (nearestEnemy != null)
+        {
+            Vector2 direction = nearestEnemy.transform.position - transform.position;
+            rb = GetComponent<Rigidbody2D>();
+            rb.velocity = direction.normalized * speed;
+        }
     }
 
     // Update is called once per frame

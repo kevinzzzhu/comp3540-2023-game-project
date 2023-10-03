@@ -3,3 +3,7 @@ https://github.com/Brackeys/Health-Bar.git -https://youtu.be/BLfNP4Sc_iA?si=A_WO
 https://assetstore.unity.com/packages/tools/gui/simple-heart-health-system-120676
 
 https://assetstore.unity.com/packages/templates/tutorials/2d-roguelike-29825
+
+https://opengameart.org/content/blue-chest-32x32
+
+https://opengameart.org/content/tree-8
