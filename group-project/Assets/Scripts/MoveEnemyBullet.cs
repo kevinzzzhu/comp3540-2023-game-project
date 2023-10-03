@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class MoveEnemyBullet : MonoBehaviour
 {
@@ -36,7 +37,7 @@ public class MoveEnemyBullet : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             Destroy(gameObject);
-            playerVar.hp -= enemyBulletAttack;
+            playerVar.hp -= (int) Math.Round(enemyBulletAttack);
         }
     }
 }

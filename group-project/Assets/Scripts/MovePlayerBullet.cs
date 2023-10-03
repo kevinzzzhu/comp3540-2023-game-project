@@ -1,18 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
 
 public class MovePlayerBullet : MonoBehaviour
 {
     public GameObject[] allEnemy;
-    private int nearestDiatance = 100000;
+    private float nearestDiatance = 100000;
     public GameObject nearestEnemy;
     private Rigidbody2D rb;
     private PlayerController playerVar;
     public GameObject goldObject;
 
-    private int speed = 5;
+    private float speed = 5.0f;
 
 
 
@@ -27,8 +26,7 @@ public class MovePlayerBullet : MonoBehaviour
         // Find nearest enemy
         for (int i = 0; i < allEnemy.Length; i++)
         {
-            // Floor of the distance
-            int distance = (int) Math.Floor(Vector2.Distance(this.transform.position, allEnemy[i].transform.position));
+            float distance = Vector2.Distance(this.transform.position, allEnemy[i].transform.position);
             if (distance < nearestDiatance)
             {
                 nearestDiatance = distance;

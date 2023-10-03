@@ -5,16 +5,17 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using static UnityEngine.UI.Image;
+using System;
 
 public class PlayerController : MonoBehaviour
 {
-    public int moveSpeed = 5; // Adjust this to control the player's movement speed.
-    public int speed = 5;
-    public int hp = 100;
-    public int level = 1;
-    public int exp = 0;
-    public int playerAttack = 5;
-    private int gold = 0;
+    public float moveSpeed = 5.0f; // Adjust this to control the player's movement speed.
+    public float speed = 5.0f;
+    public float hp = 100.0f;
+    public float level = 1f;
+    public float exp = 0f;
+    public float playerAttack = 5f;
+    private float gold = 0f;
 
 
     private Rigidbody2D rb;
@@ -34,7 +35,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         // Set max hp of health bar
-        healthBar.SetMaxHealth(hp);
+        healthBar.SetMaxHealth((int)Math.Round(hp));
         rb = GetComponent<Rigidbody2D>();
 
         InvokeRepeating("SpawnAttack", 5, speed);
@@ -69,6 +70,7 @@ public class PlayerController : MonoBehaviour
         // Update hp, level, gold
         // TODO: put the text into the health bar
         hpText.text = "HP: " + hp;
+        healthBar.SetHealth((int) Math.Round(hp));
         LevelCalculator();
         levelText.text = "Level" + level + ": " + exp + "/" + level*50;
         goldText.text = "Gold: " + gold;
@@ -99,7 +101,7 @@ public class PlayerController : MonoBehaviour
     private void LevelCalculator()
     {
         // Calculate level and exp
-        int need = level * 50;
+        float need = level * 50;
         if (exp >= need)
         {
             level += 1;

@@ -54,21 +54,20 @@
   </PropertyGroup>
   <ItemGroup>
     <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
-    <Analyzer Include="C:\Users\Kevin\Unity\comp3540-2023-game-project\group-project\Library\PackageCache\com.unity.ext.nunit@2.0.3\net40\unity-custom\nunit.framework.dll" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Weapon\Weapon.cs" />
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
     <Compile Include="Assets\Scripts\DestroyOutOfBound.cs" />
     <Compile Include="Assets\Scripts\MoveEnemyBullet.cs" />
+    <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\HealthBarController.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon\WeaponRarity.cs" />
     <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\PlayerStats.cs" />
-    <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\HealthBarController.cs" />
     <Compile Include="Assets\AssetStore\UI\HealthHeartSystem\Scripts\HealthBarHUDTester.cs" />
-    <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
