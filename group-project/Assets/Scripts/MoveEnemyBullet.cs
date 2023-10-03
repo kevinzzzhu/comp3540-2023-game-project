@@ -9,15 +9,14 @@ public class MoveEnemyBullet : MonoBehaviour
 
     private GameObject player;
     private PlayerController playerVar;
-    private Enemy enemy;
     private Rigidbody2D rb;
+    private float enemyBulletAttack = 5.0f;
 
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.Find("Player");
         playerVar = player.GetComponent<PlayerController>();
-        //enemy = GameObject.Find("Enemy").GetComponent<Enemy>();
         rb = GetComponent<Rigidbody2D>();
 
         Vector2 direction = player.transform.position - transform.position;
@@ -30,13 +29,14 @@ public class MoveEnemyBullet : MonoBehaviour
         
     }
 
-    // Once hit, destroy bullets
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // Once hit, destroy bullets and reduce player's hp
         if (collision.CompareTag("Player"))
         {
             Destroy(gameObject);
-            //playerVar.hp -= enemy.enemyBulletAttack;
+            playerVar.hp -= enemyBulletAttack;
         }
     }
 }
