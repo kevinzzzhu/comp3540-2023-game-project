@@ -5,8 +5,21 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public FloorManager floorManager;
-
+    public SpawnManager spawnManager;  
     public int difficulty = 0;
+
+
+
+    public bool isGameEnd = false;
+
+    private int initLevel;
+    private int endLevel;
+
+    private bool isLevelUp = false;
+
+    // get player object
+    private PlayerController player;
+
 
     // Start is called before the first frame update
     void Awake()
@@ -18,11 +31,51 @@ public class GameManager : MonoBehaviour
     void InitGame()
     {
         floorManager.SetupScene(difficulty);
+
+        player = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        if (spawnManager != null)
+        {
+            initLevel = player.level;
+            // invoke spawn enemies
+            spawnManager.Invoke("StartSpawning", 1.0f);
+            // spawnManager.StartSpawning();
+            Debug.Log("Spawn Enemies");
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (isGameEnd)
+        {
+            CheckLevelUp();
+            spawnManager.EndGame();
+
+            if (isLevelUp)
+            {
+
+                
+                Debug.Log("Level Up!");
+                
+
+      
+            }
+
+        }
+
+           
+    
         
+    }
+
+    private void CheckLevelUp()
+    {
+        endLevel = player.level;
+        if (endLevel > initLevel)
+        {  
+            isLevelUp = true;
+
+        }
     }
 }

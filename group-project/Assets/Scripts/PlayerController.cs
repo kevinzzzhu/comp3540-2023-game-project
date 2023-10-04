@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     public float speed = 5.0f;
     public float maxHp = 100.0f;
     public float hp = 100.0f;
-    public float level = 1f;
+    public int level = 1;
     public float exp = 0f;
     public float playerAttack = 5f;
     private float gold = 0f;
@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
     public HealthBarTopLeftUI healthBar;
     public HealthBarTopLeftUI healthBarCharacter;
 
-
+    public GameManager gameManager;
 
 
     // Start is called before the first frame update
@@ -40,7 +40,9 @@ public class PlayerController : MonoBehaviour
         healthBar.SetMaxHealth((int)Math.Round(maxHp));
         healthBarCharacter.SetMaxHealth((int)Math.Round(maxHp));
         rb = GetComponent<Rigidbody2D>();
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
+    
         InvokeRepeating("SpawnAttack", 5, speed);
 
     }
@@ -63,11 +65,15 @@ public class PlayerController : MonoBehaviour
         {
             // Flip the player sprite to face left.
             transform.localScale = new Vector3(-1f, 1f, 1f);
+            healthBarCharacter.transform.localScale = new Vector3(-0.5f, 0.5f, 0.5f);
+    
+            
         }
         else if (moveDirection.x > 0)
         {
             // Flip the player sprite to face right.
             transform.localScale = new Vector3(1f, 1f, 1f);
+            healthBarCharacter.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
         }
 
         // Update hp, level, gold
@@ -85,7 +91,16 @@ public class PlayerController : MonoBehaviour
     void SpawnAttack()
     {
         // Generate enemy attack
-        Instantiate(playerProjectile, transform.position, transform.rotation);
+
+        if (gameManager.isGameEnd)
+        {
+            CancelInvoke("SpawnAttack");
+        }
+        else
+        {
+            Instantiate(playerProjectile, transform.position, transform.rotation);
+
+        }
 
     }
 

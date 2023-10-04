@@ -20,59 +20,113 @@ public class Enemy : MonoBehaviour
     private PlayerController playerVar;
     public GameObject enemyProjectile;
 
+    public GameManager gameManager;
+
+    private GameObject enemieBullets;
+
+    public float leftBoundary = -9f;
+    public float rightBoundary = 9f;
+    public float topBoundary = 9f;
+    public float bottomBoundary = -9f;
+
+
+
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.Find("Player");
         playerVar = player.GetComponent<PlayerController>();
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
-        if (enemyType == 2)
-        {
-            // Generate attack
-            InvokeRepeating("SpawnAttack", 0, spawnInterval);
-            // Generate new destination
-            InvokeRepeating("SpawnDestination", 0, spawnInterval);
+        enemieBullets = GameObject.Find("EnemieBullets");
+        // check if there is no EnemieBullets object in the scene
+        if (enemieBullets == null){
+            enemieBullets = new GameObject("EnemieBullets");
+        }
+
+        if (enemyType == 2){
+
+            // // Generate attack
+            // InvokeRepeating("SpawnAttack", 0, spawnInterval);
+            // // Generate new destination
+            // InvokeRepeating("SpawnDestination", 0, spawnInterval);
+            Invoke("StartAttacking", 1.0f);
         }
 
 
     }
+
+
 
     // Update is called once per frame
     void Update()
     {
+        MoveEnemyWithinBoundaries();
+        FlipSpriteBasedOnPlayerPosition();
+
+
+    }
+
+    void MoveEnemyWithinBoundaries()
+    {
+        Vector2 newPosition;
+
         if (enemyType == 1 || enemyType == 3)
         {
-            // Move towards player
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, enemySpeed * Time.deltaTime);
+            // Calculate new position towards player
+            newPosition = Vector2.MoveTowards(transform.position, player.transform.position, enemySpeed * Time.deltaTime);
         }
         else if (enemyType == 2)
         {
-            // Move randomly
-            transform.position = Vector2.MoveTowards(transform.position, destination, enemySpeed * Time.deltaTime);
+            // Calculate new random position
+            newPosition = Vector2.MoveTowards(transform.position, destination, enemySpeed * Time.deltaTime);
+        }
+        else
+        {
+            newPosition = transform.position;
         }
 
-        // Roate enemy to face player
-        Vector2 direction = player.transform.position - transform.position;
-        direction.Normalize();
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(Vector3.forward * angle);
+        // Check if the new position is out of boundaries and adjust if necessary
+        newPosition.x = Mathf.Clamp(newPosition.x, leftBoundary, rightBoundary);
+        newPosition.y = Mathf.Clamp(newPosition.y, bottomBoundary, topBoundary);
 
-
+        // Assign the new position
+        transform.position = newPosition;
     }
 
-
-
-    void SpawnAttack()
+    void FlipSpriteBasedOnPlayerPosition()
     {
-        // Generate enemy attack
-        Instantiate(enemyProjectile, transform.position, transform.rotation);
-
+        if (transform.position.x < player.transform.position.x)
+        {
+            transform.localScale = new Vector2(-1, 1);
+        }
+        else
+        {
+            transform.localScale = new Vector2(1, 1);
+        }
     }
 
-    void SpawnDestination()
+
+    public void StartAttacking(){
+        StartCoroutine(SpawnAttack());
+        StartCoroutine(SpawnDestination());
+    }
+
+    private IEnumerator SpawnAttack()
+    {
+        GameObject newBullet = Instantiate(enemyProjectile, transform.position, transform.rotation);
+        newBullet.transform.parent = enemieBullets.transform;
+        // Generate enemy attack
+
+        yield return new WaitForSeconds(spawnInterval);
+    }
+
+    private IEnumerator SpawnDestination()
     {
         // Generate random destination
         destination = new Vector2(Random.Range(-xRange, xRange), Random.Range(-yRange, yRange));
+        yield return new WaitForSeconds(spawnInterval);
+        StartCoroutine(SpawnDestination());
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
