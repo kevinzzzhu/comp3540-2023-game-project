@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public FloorManager floorManager;
-    public SpawnManager spawnManager;  
+    public SpawnManager spawnManager;
     public int difficulty = 0;
 
 
@@ -19,6 +20,10 @@ public class GameManager : MonoBehaviour
 
     // get player object
     private PlayerController player;
+
+    // Get levelup screen
+    public GameObject levelUpScreen;
+    public TextMeshProUGUI valuesText;
 
 
     // Start is called before the first frame update
@@ -54,12 +59,15 @@ public class GameManager : MonoBehaviour
 
             if (isLevelUp)
             {
-
-                
                 Debug.Log("Level Up!");
-                
 
-      
+                // Set attribute value text
+                valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" + 
+                    player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" + 
+                    player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
+
+                // Active levelup screen
+                levelUpScreen.gameObject.SetActive(true);
             }
 
         }

@@ -10,13 +10,16 @@ using System;
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5.0f; // Adjust this to control the player's movement speed.
-    public float speed = 5.0f;
+    public float attackSpeed = 2.0f;
     public float maxHp = 100.0f;
     public float hp = 100.0f;
     public int level = 1;
     public float exp = 0f;
     public float playerAttack = 5f;
-    private float gold = 0f;
+    public float gold = 0f;
+    public float lifeSteal = 0;
+    public float critical = 0;
+    public float criticalDamage = 0;
 
 
     public Rigidbody2D rb;
@@ -43,7 +46,7 @@ public class PlayerController : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
     
-        InvokeRepeating("SpawnAttack", 5, speed);
+        InvokeRepeating("SpawnAttack", 5, attackSpeed);
 
     }
 
