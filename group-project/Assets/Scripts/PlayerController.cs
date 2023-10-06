@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     public float critical = 0;
     public float criticalDamage = 0;
 
+    public int lvlDiff = 0;
+    public int goldDiff = 0;
+
 
     public Rigidbody2D rb;
     public GameObject playerProjectile;
@@ -34,11 +37,19 @@ public class PlayerController : MonoBehaviour
     public HealthBarTopLeftUI healthBarCharacter;
 
     public GameManager gameManager;
+    public UIManager uiManager;
+    public UIAnimController animController;
 
 
     // Start is called before the first frame update
     void Start()
     {
+        // store the initial stats in UI
+        uiManager = GameObject.FindGameObjectWithTag("UI").GetComponent<UIManager>();
+        animController = GameObject.FindGameObjectWithTag("LV").GetComponent<UIAnimController>();
+        GameObject.FindGameObjectWithTag("UI").SetActive(false);
+        uiManager.UpdateStats();
+
         // Set max hp of health bar
         healthBar.SetMaxHealth((int)Math.Round(maxHp));
         healthBarCharacter.SetMaxHealth((int)Math.Round(maxHp));
@@ -114,6 +125,7 @@ public class PlayerController : MonoBehaviour
         if (collision.CompareTag("Gold"))
         {
             gold += 5;
+            goldDiff += 5;
             Destroy(collision.gameObject);
         }
     }
@@ -126,8 +138,99 @@ public class PlayerController : MonoBehaviour
         if (exp >= need)
         {
             level += 1;
+            lvlDiff += 1;
             exp -= need;
         }
     }
 
+    // Below are some functions to generate properties level up values
+    public float hpIncrease()
+    {
+        float sum = 0;
+
+        for(int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(10f, 20f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+    public float speedIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(0.1f, 0.2f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+
+    public float atkIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(1f, 1.5f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+
+    public float atkSpdIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(0.05f, 0.1f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+
+    public float lifeStealIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(0.5f, 0.8f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+
+    public float critIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(1f, 1.5f);
+            sum += gained;
+        }
+
+        return sum;
+    }
+
+    public float critDmgIncrease()
+    {
+        float sum = 0;
+
+        for (int i = 0; i < lvlDiff; i++)
+        {
+            float gained = UnityEngine.Random.Range(2f, 3f);
+            sum += gained;
+        }
+
+        return sum;
+    }
 }

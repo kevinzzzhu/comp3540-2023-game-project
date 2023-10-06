@@ -58,31 +58,30 @@ public class GameManager : MonoBehaviour
             spawnManager.EndGame();
 
             // below are uncommonted for improvement
-            //if (isLevelUp)
-            //{
-            //    Debug.Log("Level Up!");
+            if (isLevelUp)
+            {
+                Debug.Log("Level Up!");
 
-            //    // Set attribute value text
-            //    valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" + 
-            //        player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" + 
-            //        player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
-
-            //    // Active levelup screen
-            //    levelUpScreen.gameObject.SetActive(true);
-            //}
+                levelUpScreen.SetActive(true);
+                // Set attribute value text
+                player.animController.UpdateStats();
+                player.uiManager.UpdateFromNew();
+                isLevelUp = false;
+                
+            }
 
         }
 
-           
-    
-        
+
+
+
     }
 
     private void CheckLevelUp()
     {
         endLevel = player.level;
         if (endLevel > initLevel)
-        {  
+        {
             isLevelUp = true;
 
         }

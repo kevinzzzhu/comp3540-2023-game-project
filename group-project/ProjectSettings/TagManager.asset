@@ -8,6 +8,8 @@ TagManager:
   - Bullet
   - Gold
   - Food
+  - LV
+  - UI
   layers:
   - Default
   - TransparentFX
