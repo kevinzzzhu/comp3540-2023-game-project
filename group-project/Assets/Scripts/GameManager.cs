@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
     public FloorManager floorManager;
     public SpawnManager spawnManager;
     public int difficulty = 0;
-
-
+    public int currentRound = 1;
+    public int nextRound = 2;
 
     public bool isGameEnd = false;
 
@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isGameEnd)
+        if (isGameEnd && currentRound < nextRound)
         {
             CheckLevelUp();
             spawnManager.EndGame();
@@ -63,6 +63,8 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Level Up!");
 
                 levelUpScreen.SetActive(true);
+                currentRound = nextRound;
+
                 // Set attribute value text
                 player.animController.UpdateStats();
                 player.uiManager.UpdateFromNew();
@@ -71,9 +73,6 @@ public class GameManager : MonoBehaviour
             }
 
         }
-
-
-
 
     }
 
