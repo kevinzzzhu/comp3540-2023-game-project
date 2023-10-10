@@ -71,6 +71,8 @@
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon\WeaponRarity.cs" />
+    <Compile Include="Assets\Scripts\SelectProperty.cs" />
+    <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

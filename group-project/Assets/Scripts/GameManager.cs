@@ -24,12 +24,14 @@ public class GameManager : MonoBehaviour
     // Get levelup screen
     public GameObject levelUpScreen;
     public TextMeshProUGUI valuesText;
+    private SelectProperty selectProperty;
 
 
     // Start is called before the first frame update
     void Awake()
     {
         floorManager = GetComponent<FloorManager>();
+        selectProperty = GetComponent<SelectProperty>();
         InitGame();
     }
 
@@ -56,14 +58,21 @@ public class GameManager : MonoBehaviour
         {
             CheckLevelUp();
             spawnManager.EndGame();
+            currentRound = nextRound;
 
-            // below are uncommonted for improvement
             if (isLevelUp)
             {
                 Debug.Log("Level Up!");
 
+
+                valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" +
+                    player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" + 
+                    player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
+
+
+                // Set level up screen active, set select property values
                 levelUpScreen.SetActive(true);
-                currentRound = nextRound;
+                selectProperty.RefreshValue(endLevel - initLevel);
 
                 // Set attribute value text
                 player.animController.UpdateStats();
