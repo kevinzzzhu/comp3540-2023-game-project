@@ -59,7 +59,9 @@
     <Compile Include="Assets\Scripts\Weapon\Weapon.cs" />
     <Compile Include="Assets\Scripts\UIAnimController.cs" />
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
+    <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
+    <Compile Include="Assets\Scripts\SelectProperty.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\CameraFollow.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
@@ -71,8 +73,6 @@
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon\WeaponRarity.cs" />
-    <Compile Include="Assets\Scripts\SelectProperty.cs" />
-    <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

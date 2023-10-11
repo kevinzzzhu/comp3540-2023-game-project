@@ -50,6 +50,12 @@ public class SelectProperty : MonoBehaviour
     // Refresh Select Property values
     public void RefreshValue(int points)
     {
+        player = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" +
+            player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" +
+            player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
+
         // Update points
         pointsLeft = points;
         pointsLeftText.text = "Points Left: " + points.ToString();
@@ -79,7 +85,6 @@ public class SelectProperty : MonoBehaviour
 
     public void UpdatePlayerValue(int index)
     {
-        player = GameObject.Find("Player").GetComponent<PlayerController>();
 
         if (index == 1)
         {
@@ -97,11 +102,6 @@ public class SelectProperty : MonoBehaviour
         // Reduce one points and refresh again
         pointsLeft -= 1;
         RefreshValue(pointsLeft);
-
-
-        valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" +
-            player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" +
-            player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
 
     }
 
@@ -136,6 +136,18 @@ public class SelectProperty : MonoBehaviour
             player.criticalDamage += value;
         }
     }
+
+    public void RefreshReduceGold()
+    {
+        // If player has enough gold to refresh
+        if (player.gold >= 2)
+        {
+            player.gold -= 2;
+            RefreshValue(pointsLeft);
+        }
+    }
+
+
 
     public int GenerateRandomNumber(int min, int max)
     {

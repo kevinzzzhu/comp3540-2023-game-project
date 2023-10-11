@@ -10,6 +10,7 @@ TagManager:
   - Food
   - LV
   - UI
+  - RefreshBtt
   layers:
   - Default
   - TransparentFX

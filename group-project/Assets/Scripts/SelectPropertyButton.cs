@@ -26,7 +26,17 @@ public class SelectPropertyButton : MonoBehaviour
     void SetValue()
     {
         Debug.Log(gameObject.name + " was clicked");
-        selectProperty.UpdatePlayerValue(index);
+
+        if (button.CompareTag("RefreshBtt"))
+        {
+            selectProperty.RefreshReduceGold();
+        }
+        else
+        {
+            selectProperty.UpdatePlayerValue(index);
+        }
+
+
     }
 
 }
