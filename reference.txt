@@ -7,3 +7,5 @@ https://assetstore.unity.com/packages/templates/tutorials/2d-roguelike-29825
 https://opengameart.org/content/blue-chest-32x32
 
 https://opengameart.org/content/tree-8
+
+https://assetstore.unity.com/packages/2d/gui/2d-modular-cards-kit-demo-227623
