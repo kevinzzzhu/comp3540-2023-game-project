@@ -56,7 +56,7 @@
     <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\Weapon\Weapon.cs" />
+    <Compile Include="Assets\Scripts\Weapon&amp;Item\Weapon.cs" />
     <Compile Include="Assets\Scripts\UIAnimController.cs" />
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
     <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
@@ -72,7 +72,10 @@
     <Compile Include="Assets\Scripts\FloorManager.cs" />
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
-    <Compile Include="Assets\Scripts\Weapon\WeaponRarity.cs" />
+    <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
+    <Compile Include="Assets\Scripts\Weapon&amp;Item\Item.cs" />
+    <Compile Include="Assets\Scripts\Store\CardController.cs" />
+    <Compile Include="Assets\Scripts\Store\CardManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

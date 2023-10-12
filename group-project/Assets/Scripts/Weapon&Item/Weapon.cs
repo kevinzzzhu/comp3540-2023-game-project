@@ -7,12 +7,11 @@ public class Weapon : ScriptableObject {
     
     public Sprite weaponSprite;
     public string weaponName;
-    public string weaponDescription;
+    public string weaponSpecialSkill;
 
-    public WeaponRarity rarity;
+    public Rarity rarity;
 
     public float damage;
-    public float criticalChance;
     public float cooldown;
 
     public float knockback;
@@ -20,5 +19,5 @@ public class Weapon : ScriptableObject {
 
     public float lifeSteal;
 
-
+    public float price;
 }

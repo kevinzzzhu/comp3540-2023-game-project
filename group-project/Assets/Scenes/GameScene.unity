@@ -1518,7 +1518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 220101323}
   m_Layer: 5
-  m_Name: ItemsRegion (1)
+  m_Name: WeaponRegion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6518,7 +6518,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &894497992
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15123,7 +15123,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2045685442
 RectTransform:
   m_ObjectHideFlags: 0
