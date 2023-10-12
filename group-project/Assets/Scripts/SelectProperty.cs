@@ -1,4 +1,5 @@
 using NUnit.Framework.Internal;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -29,6 +30,14 @@ public class SelectProperty : MonoBehaviour
     public GameObject selectScreen;
     public Button nextButton;
 
+    public GameObject border_1;
+    public GameObject border_2;
+    public GameObject border_3;
+
+    public Sprite sprite_1;
+    public Sprite sprite_2;
+    public Sprite sprite_3;
+    public Sprite sprite_4;
 
     private PlayerController player;
 
@@ -79,6 +88,12 @@ public class SelectProperty : MonoBehaviour
             att1Txt.text = ChangeShowTxt(att1Str) + ": +" + att1Val;
             att2Txt.text = ChangeShowTxt(att2Str) + ": +" + att2Val;
             att3Txt.text = ChangeShowTxt(att3Str) + ": +" + att3Val;
+
+            // Update border of text box according to values
+            changeBorder(border_1, Quality());
+            changeBorder(border_2, Quality());
+            changeBorder(border_3, Quality());
+           
         }
 
     }
@@ -151,7 +166,30 @@ public class SelectProperty : MonoBehaviour
 
     public int GenerateRandomNumber(int min, int max)
     {
-        return Random.Range(min, max);
+        return UnityEngine.Random.Range(min, max);
+    }
+
+    public int Quality()
+    {
+        System.Random rand = new System.Random();
+        return rand.Next(1, 5);
+    }
+
+    public void changeBorder(GameObject gameObject, int number)
+    {
+        if (number == 1)
+        {
+            gameObject.GetComponent<Image>().sprite = sprite_1;
+        } else if (number == 2)
+        {
+            gameObject.GetComponent<Image>().sprite = sprite_2;
+        } else if (number == 3)
+        {
+            gameObject.GetComponent<Image>().sprite = sprite_3;
+        } else
+        {
+            gameObject.GetComponent<Image>().sprite = sprite_4;
+        }
     }
 
     private string ChangeShowTxt(string s)
