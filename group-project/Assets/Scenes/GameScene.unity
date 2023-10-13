@@ -2742,6 +2742,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 401116534}
   m_CullTransparentMesh: 1
+--- !u!1 &406082741 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1612100812836253526, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+  m_PrefabInstance: {fileID: 1612100811510232570}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &408258672
 GameObject:
   m_ObjectHideFlags: 0
@@ -10290,12 +10295,27 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
   m_PrefabInstance: {fileID: 1612100811510232570}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 406082741}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1bdad2e7253161428fa0d538ab8f2aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1344390604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406082741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 648c749ecdd286945b9109f17f7d8c99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentWeapon: {fileID: 11400000, guid: fc73b38e06b22b34eb9e7f0fdea9e9de, type: 2}
+  playerProjectile: {fileID: 2148838576414381560, guid: 166bd2fc28d502b4fb70ec4cf56e4856, type: 3}
+  player: {fileID: 0}
 --- !u!1 &1352781771
 GameObject:
   m_ObjectHideFlags: 0

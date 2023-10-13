@@ -137,6 +137,24 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    public void TakeDamage(float damage, bool critical = false)
+    {
+        if (critical)
+        {
+            damage *= 2;
+        }
+        // Debug.Log("Enemy takes " + damage + " damage" + " and has " + enemyHp + " hp left, + " + critical + " critical hit");
+        enemyHp -= damage;
+        if (enemyHp <= 0)
+        {
+            Die();
+        }
+    }
 
+
+    private void Die()
+    {
+        Destroy(gameObject);
+    }
 
 }

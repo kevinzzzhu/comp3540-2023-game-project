@@ -40,6 +40,10 @@ public class PlayerController : MonoBehaviour
     public UIManager uiManager;
     public UIAnimController animController;
 
+    public WeaponController weaponController;
+
+
+
 
     // Start is called before the first frame update
     void Start()
@@ -57,8 +61,12 @@ public class PlayerController : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
     
-        InvokeRepeating("SpawnAttack", 5, attackSpeed);
+        // InvokeRepeating("SpawnAttack", 5, attackSpeed);
+        weaponController = GetComponent<WeaponController>();
 
+        if (weaponController){
+            weaponController.StartFiring();
+        }
     }
 
     // Update is called once per frame

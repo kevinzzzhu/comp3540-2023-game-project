@@ -15,10 +15,12 @@ MonoBehaviour:
   weaponSprite: {fileID: -963042467, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
   weaponName: Bloody Moon
   weaponSpecialSkill: Drop 1 HP every kill
+  weaponDescription: 
   rarity: 1
-  damage: 15
-  cooldown: 0.4
-  knockback: 0
+  damage: 1
+  criticalChance: 0.2
+  cooldown: 0.1
+  knockback: 10
   range: 150
   lifeSteal: 30
   price: 55

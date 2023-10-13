@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
     {
         if (isGameEnd && currentRound < nextRound)
         {
+            player.weaponController.StopFiring();
             CheckLevelUp();
             spawnManager.EndGame();
             currentRound = nextRound;
