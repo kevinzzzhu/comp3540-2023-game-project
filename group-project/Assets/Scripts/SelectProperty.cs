@@ -11,12 +11,12 @@ using UnityEngine.Windows;
 
 public class SelectProperty : MonoBehaviour
 {
-    private float att1Val;
-    private float att2Val;
-    private float att3Val;
-    private string att1Str;
-    private string att2Str;
-    private string att3Str;
+    public float att1Val;
+    public float att2Val;
+    public float att3Val;
+    public string att1Str;
+    public string att2Str;
+    public string att3Str;
     private int pointsLeft;
 
     List<string> playerVar = new List<string> { "maxHp", "moveSpeed", "playerAttack", "attackSpeed", "lifeSteal", "critical", "criticalDamage" };
@@ -192,7 +192,7 @@ public class SelectProperty : MonoBehaviour
         }
     }
 
-    private string ChangeShowTxt(string s)
+    public string ChangeShowTxt(string s)
     {
         if (s == "maxHp")
         {

@@ -37,9 +37,13 @@ public class SelectPropertyButton : MonoBehaviour
         }
         else if (button.name == "Att1Btt")
         {
-            attribute_1.GetComponent<Animator>().SetTrigger("btnClicked");
-            selectProperty.UpdatePlayerValue(index);
-            attribute_1.GetComponent<Animator>().SetTrigger("used");
+            Animator animator = attribute_1.GetComponent<Animator>();
+
+            // Trigger the animation in line 1
+            animator.SetTrigger("btnClicked");
+
+            // Wait for the animation to finish
+            StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
         }
         else if (button.name == "Att2Btt")
         {
@@ -53,9 +57,13 @@ public class SelectPropertyButton : MonoBehaviour
         }
         else
         {
-            attribute_3.GetComponent<Animator>().SetTrigger("btnClicked");
-            selectProperty.UpdatePlayerValue(index);
-            attribute_3.GetComponent<Animator>().SetTrigger("used");
+            Animator animator = attribute_3.GetComponent<Animator>();
+
+            // Trigger the animation in line 1
+            animator.SetTrigger("btnClicked");
+
+            // Wait for the animation to finish
+            StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
         }
 
     }
@@ -66,6 +74,23 @@ public class SelectPropertyButton : MonoBehaviour
         yield return new WaitForSeconds(animator.GetCurrentAnimatorClipInfo(0)[0].clip.length);
 
         // Now, execute the code that needs to wait for the animation
+
+        if (index == 1)
+        {
+            selectProperty.att1Txt.text = selectProperty.ChangeShowTxt(selectProperty.att1Str) + ": +" + selectProperty.att1Val;
+            selectProperty.changeBorder(selectProperty.border_1, selectProperty.Quality());
+        }
+        else if (index == 2)
+        {
+            selectProperty.att2Txt.text = selectProperty.ChangeShowTxt(selectProperty.att2Str) + ": +" + selectProperty.att2Val;
+            selectProperty.changeBorder(selectProperty.border_2, selectProperty.Quality());
+        }
+        else
+        {
+            selectProperty.att3Txt.text = selectProperty.ChangeShowTxt(selectProperty.att3Str) + ": +" + selectProperty.att3Val;
+            selectProperty.changeBorder(selectProperty.border_3, selectProperty.Quality());
+        }
+
         selectProperty.UpdatePlayerValue(index);
 
         // You can also trigger the "used" animation here if needed
