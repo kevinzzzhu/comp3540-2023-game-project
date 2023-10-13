@@ -43,7 +43,7 @@ public class SelectPropertyButton : MonoBehaviour
             animator.SetTrigger("btnClicked");
 
             // Wait for the animation to finish
-            StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
         }
         else if (button.name == "Att2Btt")
         {
@@ -53,7 +53,7 @@ public class SelectPropertyButton : MonoBehaviour
             animator.SetTrigger("btnClicked");
 
             // Wait for the animation to finish
-            StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
         }
         else
         {
@@ -63,15 +63,15 @@ public class SelectPropertyButton : MonoBehaviour
             animator.SetTrigger("btnClicked");
 
             // Wait for the animation to finish
-            StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
         }
 
     }
 
     private IEnumerator WaitForAnimationThenExecuteCode(Animator animator, int index)
     {
-        // Wait for the animation to finish
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorClipInfo(0)[0].clip.length);
+        // Wait for the transition to end
+        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime <= 1.0f);
 
         // Now, execute the code that needs to wait for the animation
 

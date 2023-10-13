@@ -19,7 +19,7 @@ MonoBehaviour:
   rarity: 1
   damage: 1
   criticalChance: 0.2
-  cooldown: 0.1
+  cooldown: 0.6
   knockback: 10
   range: 150
   lifeSteal: 30
