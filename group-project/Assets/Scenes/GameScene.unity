@@ -495,6 +495,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 111355124}
+  - component: {fileID: 111355125}
   m_Layer: 5
   m_Name: Att3
   m_TagString: Untagged
@@ -526,6 +527,27 @@ RectTransform:
   m_AnchoredPosition: {x: 353.00003, y: 7}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 4.03, y: 0.85}
+--- !u!95 &111355125
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111355123}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c5962272d3bd0204a98a652cfd4b2df4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &134485169
 GameObject:
   m_ObjectHideFlags: 0
@@ -2978,6 +3000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 436284445}
+  - component: {fileID: 436284446}
   m_Layer: 5
   m_Name: Att2
   m_TagString: Untagged
@@ -3009,6 +3032,27 @@ RectTransform:
   m_AnchoredPosition: {x: 160.00003, y: 7}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 2.1, y: 0.85}
+--- !u!95 &436284446
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436284444}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9bf828ce9f3c7f14fa5f276b67eafd63, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &473750062
 GameObject:
   m_ObjectHideFlags: 0
@@ -3145,6 +3189,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 3
+  attribute_1: {fileID: 518289381}
+  attribute_2: {fileID: 436284444}
+  attribute_3: {fileID: 111355123}
 --- !u!1 &494780190
 GameObject:
   m_ObjectHideFlags: 0
@@ -3192,6 +3239,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 518289382}
+  - component: {fileID: 518289383}
   m_Layer: 5
   m_Name: Att1
   m_TagString: Untagged
@@ -3223,6 +3271,27 @@ RectTransform:
   m_AnchoredPosition: {x: -30.000006, y: 6.9999733}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.2, y: 0.85}
+--- !u!95 &518289383
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518289381}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d1d9ca3b207bf344990cf62f180fcc46, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -4548,6 +4617,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 0
+  attribute_1: {fileID: 0}
+  attribute_2: {fileID: 0}
+  attribute_3: {fileID: 0}
 --- !u!114 &663959821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5513,6 +5585,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 2
+  attribute_1: {fileID: 518289381}
+  attribute_2: {fileID: 436284444}
+  attribute_3: {fileID: 111355123}
 --- !u!1 &793763747
 GameObject:
   m_ObjectHideFlags: 0
@@ -6518,7 +6593,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &894497992
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9839,6 +9914,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 0
+  attribute_1: {fileID: 0}
+  attribute_2: {fileID: 0}
+  attribute_3: {fileID: 0}
 --- !u!1 &1328507092
 GameObject:
   m_ObjectHideFlags: 0
@@ -11381,6 +11459,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 1
+  attribute_1: {fileID: 518289381}
+  attribute_2: {fileID: 436284444}
+  attribute_3: {fileID: 111355123}
 --- !u!1 &1500836857
 GameObject:
   m_ObjectHideFlags: 0
@@ -15123,7 +15204,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2045685442
 RectTransform:
   m_ObjectHideFlags: 0

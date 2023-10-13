@@ -62,20 +62,20 @@
     <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\SelectProperty.cs" />
+    <Compile Include="Assets\Scripts\Store\CardManager.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\CameraFollow.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\SpawnManager.cs" />
+    <Compile Include="Assets\Scripts\Weapon&amp;Item\Item.cs" />
     <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
     <Compile Include="Assets\Scripts\DestroyOutOfBound.cs" />
     <Compile Include="Assets\Scripts\MoveEnemyBullet.cs" />
+    <Compile Include="Assets\Scripts\Store\CardController.cs" />
     <Compile Include="Assets\Scripts\FloorManager.cs" />
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
-    <Compile Include="Assets\Scripts\Weapon&amp;Item\Item.cs" />
-    <Compile Include="Assets\Scripts\Store\CardController.cs" />
-    <Compile Include="Assets\Scripts\Store\CardManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
