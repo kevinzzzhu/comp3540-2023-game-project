@@ -13,15 +13,15 @@ public class UIAnimController : MonoBehaviour
     void Start()
     {
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
-        // when initialize, acquire current player's stats
+        // when initialize, acquire current player's level up stats
         UpdateStats();
     }
 
     // Update level up stats
     public void UpdateStats()
     {
-        level.text = "+" + playerController.lvlDiff.ToString();
-        gold.text = "+" + playerController.goldDiff.ToString();
+        level.text = "+" + playerController.level.ToString();
+        gold.text = "+" + playerController.gold.ToString();
         hp.text = "+" + ((int) Math.Round(playerController.hpIncrease())).ToString();
         speed.text = "+" + playerController.speedIncrease().ToString("0.0");
         atk.text = "+" + playerController.atkIncrease().ToString("0.0");

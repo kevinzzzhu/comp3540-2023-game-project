@@ -2241,8 +2241,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3197,6 +3197,8 @@ MonoBehaviour:
   attribute_1: {fileID: 518289381}
   attribute_2: {fileID: 436284444}
   attribute_3: {fileID: 111355123}
+  selectedAttribute: 
+  selectedVal: 0
 --- !u!1 &494780190
 GameObject:
   m_ObjectHideFlags: 0
@@ -3486,7 +3488,7 @@ GameObject:
   - component: {fileID: 541263078}
   - component: {fileID: 541263080}
   m_Layer: 5
-  m_Name: Speed up
+  m_Name: Move Speed up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3541,8 +3543,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4099,8 +4101,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4625,6 +4627,8 @@ MonoBehaviour:
   attribute_1: {fileID: 0}
   attribute_2: {fileID: 0}
   attribute_3: {fileID: 0}
+  selectedAttribute: 
+  selectedVal: 0
 --- !u!114 &663959821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5593,6 +5597,8 @@ MonoBehaviour:
   attribute_1: {fileID: 518289381}
   attribute_2: {fileID: 436284444}
   attribute_3: {fileID: 111355123}
+  selectedAttribute: 
+  selectedVal: 0
 --- !u!1 &793763747
 GameObject:
   m_ObjectHideFlags: 0
@@ -6260,6 +6266,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87bff029788dc2d4eb26c43dca0ef3c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  att1Val: 0
+  att2Val: 0
+  att3Val: 0
+  att1Str: 
+  att2Str: 
+  att3Str: 
   pointsLeftText: {fileID: 1425011337}
   att1Txt: {fileID: 219601817}
   att2Txt: {fileID: 85595378}
@@ -6363,8 +6375,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9922,6 +9934,8 @@ MonoBehaviour:
   attribute_1: {fileID: 0}
   attribute_2: {fileID: 0}
   attribute_3: {fileID: 0}
+  selectedAttribute: 
+  selectedVal: 0
 --- !u!1 &1328507092
 GameObject:
   m_ObjectHideFlags: 0
@@ -10125,8 +10139,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10405,8 +10419,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10654,8 +10668,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11482,6 +11496,8 @@ MonoBehaviour:
   attribute_1: {fileID: 518289381}
   attribute_2: {fileID: 436284444}
   attribute_3: {fileID: 111355123}
+  selectedAttribute: 
+  selectedVal: 0
 --- !u!1 &1500836857
 GameObject:
   m_ObjectHideFlags: 0
@@ -12795,7 +12811,7 @@ GameObject:
   - component: {fileID: 1698477240}
   - component: {fileID: 1698477242}
   m_Layer: 5
-  m_Name: Max HP up
+  m_Name: Max Hp up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12850,8 +12866,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -15530,8 +15546,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278648576
-  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 1}
+    rgba: 458496
+  m_fontColor: {r: 0, g: 1, b: 0.02418542, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

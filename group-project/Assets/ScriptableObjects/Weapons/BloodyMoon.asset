@@ -18,9 +18,9 @@ MonoBehaviour:
   weaponDescription: 
   rarity: 1
   damage: 1
-  criticalChance: 0.2
+  criticalChance: 0
   cooldown: 0.6
   knockback: 10
   range: 150
-  lifeSteal: 30
+  lifeSteal: 5
   price: 55

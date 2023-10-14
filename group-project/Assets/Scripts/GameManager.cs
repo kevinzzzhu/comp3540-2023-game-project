@@ -76,8 +76,9 @@ public class GameManager : MonoBehaviour
                 selectProperty.RefreshValue(endLevel - initLevel);
 
                 // Set attribute value text
-                player.animController.UpdateStats();
-                player.uiManager.UpdateFromNew();
+                player.uiManager.UpdateStats();
+                //player.animController.UpdateStats();
+                //player.uiManager.UpdateFromNew();
                 isLevelUp = false;
                 
             }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +14,9 @@ public class SelectPropertyButton : MonoBehaviour
     public GameObject attribute_2;
     public GameObject attribute_3;
 
+    public string selectedAttribute;
+    public float selectedVal;
+
 
     // Start is called before the first frame update
     void Start()
@@ -25,7 +29,7 @@ public class SelectPropertyButton : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
     void SetValue()
     {
@@ -37,63 +41,57 @@ public class SelectPropertyButton : MonoBehaviour
         }
         else if (button.name == "Att1Btt")
         {
+            selectedAttribute = selectProperty.ChangeShowTxt(selectProperty.att1Str);
+            selectedVal = selectProperty.att1Val;
+            
             Animator animator = attribute_1.GetComponent<Animator>();
+            Animator animator_att = GameObject.Find(selectProperty.ChangeShowTxt(selectProperty.att1Str) + " up").GetComponent<Animator>();
 
+            notifyAnimeController(animator_att);
             // Trigger the animation in line 1
             animator.SetTrigger("btnClicked");
-
-            // Wait for the animation to finish
-            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+            animator_att.SetTrigger("clicked");
+            
         }
         else if (button.name == "Att2Btt")
         {
-            Animator animator = attribute_2.GetComponent<Animator>();
+            selectedAttribute = selectProperty.ChangeShowTxt(selectProperty.att2Str);
+            selectedVal = selectProperty.att2Val;
 
+            Animator animator = attribute_2.GetComponent<Animator>();
+            Animator animator_att = GameObject.Find(selectProperty.ChangeShowTxt(selectProperty.att2Str) + " up").GetComponent<Animator>();
+
+            notifyAnimeController(animator_att);
             // Trigger the animation in line 1
             animator.SetTrigger("btnClicked");
+            animator_att.SetTrigger("clicked");
 
-            // Wait for the animation to finish
-            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+
         }
         else
         {
-            Animator animator = attribute_3.GetComponent<Animator>();
+            selectedAttribute = selectProperty.ChangeShowTxt(selectProperty.att3Str);
+            selectedVal = selectProperty.att3Val;
 
+            Animator animator = attribute_3.GetComponent<Animator>();
+            Animator animator_att = GameObject.Find(selectProperty.ChangeShowTxt(selectProperty.att3Str) + " up").GetComponent<Animator>();
+
+            notifyAnimeController(animator_att);
             // Trigger the animation in line 1
             animator.SetTrigger("btnClicked");
+            animator_att.SetTrigger("clicked");
 
-            // Wait for the animation to finish
-            //StartCoroutine(WaitForAnimationThenExecuteCode(animator, index));
+
         }
 
     }
 
-    private IEnumerator WaitForAnimationThenExecuteCode(Animator animator, int index)
+    public void notifyAnimeController(Animator animator)
     {
-        // Wait for the transition to end
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime <= 1.0f);
-
-        // Now, execute the code that needs to wait for the animation
-
-        if (index == 1)
+        animator.gameObject.GetComponent<TextMeshProUGUI>().text = "+ " + selectedVal;
+        if (selectedAttribute == "Life Steal" || selectedAttribute == "Critical" || selectedAttribute == "Critical Damage")
         {
-            selectProperty.att1Txt.text = selectProperty.ChangeShowTxt(selectProperty.att1Str) + ": +" + selectProperty.att1Val;
-            selectProperty.changeBorder(selectProperty.border_1, selectProperty.Quality());
+            animator.gameObject.GetComponent<TextMeshProUGUI>().text += "%";
         }
-        else if (index == 2)
-        {
-            selectProperty.att2Txt.text = selectProperty.ChangeShowTxt(selectProperty.att2Str) + ": +" + selectProperty.att2Val;
-            selectProperty.changeBorder(selectProperty.border_2, selectProperty.Quality());
-        }
-        else
-        {
-            selectProperty.att3Txt.text = selectProperty.ChangeShowTxt(selectProperty.att3Str) + ": +" + selectProperty.att3Val;
-            selectProperty.changeBorder(selectProperty.border_3, selectProperty.Quality());
-        }
-
-        selectProperty.UpdatePlayerValue(index);
-
-        // You can also trigger the "used" animation here if needed
-        animator.SetTrigger("used");
     }
 }
