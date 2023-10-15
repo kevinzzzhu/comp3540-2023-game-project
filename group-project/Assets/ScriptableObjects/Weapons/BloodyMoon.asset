@@ -17,8 +17,9 @@ MonoBehaviour:
   weaponSpecialSkill: Drop 1 HP every kill
   weaponDescription: 
   rarity: 1
-  damage: 1
-  criticalChance: 0
+  damage: 5
+  criticalChance: 20
+  criticalDamage: 120
   cooldown: 0.6
   knockback: 10
   range: 150

@@ -13,6 +13,7 @@ public class Weapon : ScriptableObject {
 
     public float damage;
     public float criticalChance;
+    public float criticalDamage;
     public float cooldown;
 
     public float knockback;
@@ -21,25 +22,23 @@ public class Weapon : ScriptableObject {
     public float lifeSteal;
 
     public float price;
-    public bool IsCriticalHit()
+    public bool IsCriticalHit(float playerCriticalChance)
 
     {
-        return Random.value < criticalChance;
+        int randInt = Random.Range(0, 101);
+        return randInt <= criticalChance + playerCriticalChance;
 
     }
-    public float CalculateDamage()
+    public float CalculateDamage(float playerDamage, float playerCriticalChance, float playerCriDamage)
 
     {
-
-        if (IsCriticalHit())
+        if (IsCriticalHit(playerCriticalChance))
 
         {
-
-            return damage * 2; 
-
+            return Mathf.Round((damage + playerDamage) * ((criticalDamage + playerCriDamage - 100) / 100)); 
         }   
 
-        return damage;
+        return damage + playerDamage;
 
     }
 }

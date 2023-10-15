@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     private GameObject player;
     private PlayerController playerVar;
     public GameObject enemyProjectile;
+    public GameObject goldObject;
 
     public GameManager gameManager;
 
@@ -137,12 +138,8 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage, bool critical = false)
+    public void TakeDamage(float damage)
     {
-        if (critical)
-        {
-            damage *= 2;
-        }
         // Debug.Log("Enemy takes " + damage + " damage" + " and has " + enemyHp + " hp left, + " + critical + " critical hit");
         enemyHp -= damage;
         if (enemyHp <= 0)
@@ -154,6 +151,8 @@ public class Enemy : MonoBehaviour
 
     private void Die()
     {
+        playerVar.exp += 50;
+        Instantiate(goldObject, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 

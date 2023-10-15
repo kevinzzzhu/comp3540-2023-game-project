@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     public float gold = 0f;
     public float lifeSteal = 0;
     public float critical = 0;
-    public float criticalDamage = 0;
+    public float criticalDamage = 100;
 
     public int lvlDiff = 0;
     public int goldDiff = 0;
@@ -98,6 +98,12 @@ public class PlayerController : MonoBehaviour
             healthBarCharacter.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
         }
 
+        // Set maxHp
+        if(hp > maxHp)
+        {
+            hp = maxHp;
+        }
+
         // Update hp, level, gold
         hpText.text = hp + " / " + maxHp;
         healthBar.SetHealth((int) Math.Round(hp));
@@ -151,94 +157,4 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Below are some functions to generate properties level up values
-    public float hpIncrease()
-    {
-        float sum = 0;
-
-        for(int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(10f, 20f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-    public float speedIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(0.1f, 0.2f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-
-    public float atkIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(1f, 1.5f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-
-    public float atkSpdIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(0.05f, 0.1f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-
-    public float lifeStealIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(0.5f, 0.8f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-
-    public float critIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(1f, 1.5f);
-            sum += gained;
-        }
-
-        return sum;
-    }
-
-    public float critDmgIncrease()
-    {
-        float sum = 0;
-
-        for (int i = 0; i < lvlDiff; i++)
-        {
-            float gained = UnityEngine.Random.Range(2f, 3f);
-            sum += gained;
-        }
-
-        return sum;
-    }
 }

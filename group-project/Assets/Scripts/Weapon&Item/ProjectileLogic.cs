@@ -10,17 +10,17 @@ public class ProjectileLogic : MonoBehaviour
         if (collision.CompareTag("Enemy")) 
         {
             Enemy enemy = collision.GetComponent<Enemy>();
+
             if (enemy)
             {
                 if (weaponController)
                 {
-                    float damage = weaponController.currentWeapon.CalculateDamage();
-                    bool critical = weaponController.currentWeapon.IsCriticalHit();
-                    enemy.TakeDamage(damage, critical);
+                    float damage = weaponController.currentWeapon.CalculateDamage(weaponController.player.playerAttack, weaponController.player.critical, weaponController.player.criticalDamage);
+                    enemy.TakeDamage(damage);
 
                     if (weaponController.currentWeapon.lifeSteal > 0)
                     {
-                        float lifeToSteal = damage * weaponController.currentWeapon.lifeSteal;
+                        float lifeToSteal = Mathf.Round(damage * ((weaponController.currentWeapon.lifeSteal + weaponController.player.lifeSteal)/100));
                         weaponController.player.hp += lifeToSteal;
                     }
 

@@ -15,8 +15,11 @@ MonoBehaviour:
   weaponSprite: {fileID: 1856826321, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
   weaponName: Excalibur Sword
   weaponSpecialSkill: Add 1 max hp every 5 kills
+  weaponDescription: 
   rarity: 0
   damage: 20
+  criticalChance: 0
+  criticalDamage: 150
   cooldown: 0.5
   knockback: 10
   range: 200

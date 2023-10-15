@@ -14,10 +14,11 @@ public class UIAnimController : MonoBehaviour
     {
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
         // when initialize, acquire current player's level up stats
-        UpdateStats();
+        //UpdateStats();
     }
 
     // Update level up stats
+    /*
     public void UpdateStats()
     {
         level.text = "+" + playerController.level.ToString();
@@ -29,5 +30,5 @@ public class UIAnimController : MonoBehaviour
         lifeSteal.text = "+" + playerController.lifeStealIncrease().ToString("0.0") + "%";
         crit.text = "+" + playerController.critIncrease().ToString("0.0") + "%";
         critDmg.text = "+" + playerController.critDmgIncrease().ToString("0.0") + "%";
-    }
+    }*/
 }

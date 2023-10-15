@@ -33,7 +33,9 @@ public class WeaponController : MonoBehaviour {
         while (currentWeapon)
         {
             FireWeapon();
-            yield return new WaitForSeconds(currentWeapon.cooldown);
+            player = GameObject.Find("Player").GetComponent<PlayerController>();
+            float seconds = currentWeapon.cooldown * (1 - player.attackSpeed / 100);
+            yield return new WaitForSeconds(seconds);
         }
 
         isFiring = false;

@@ -16223,7 +16223,7 @@ PrefabInstance:
       objectReference: {fileID: 1960959919}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: critical
-      value: 99
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: goldText
@@ -16248,6 +16248,10 @@ PrefabInstance:
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: attackSpeed
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: criticalDamage
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: healthBarCharacter

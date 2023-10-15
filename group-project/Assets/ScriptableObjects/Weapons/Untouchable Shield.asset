@@ -15,8 +15,11 @@ MonoBehaviour:
   weaponSprite: {fileID: -1119638910, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
   weaponName: Untouchable Shield
   weaponSpecialSkill: None
+  weaponDescription: 
   rarity: 0
   damage: 30
+  criticalChance: 0
+  criticalDamage: 200
   cooldown: 2
   knockback: 50
   range: 100

@@ -60,6 +60,7 @@ public class MovePlayerBullet : MonoBehaviour
         
     }
 
+    /*
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Enemy"))
@@ -79,7 +80,7 @@ public class MovePlayerBullet : MonoBehaviour
             // Destroy bullet when hit enemy
             Destroy(gameObject);
         }
-    }
+    }*/
 
 
 }
