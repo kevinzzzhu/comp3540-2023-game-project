@@ -38,6 +38,17 @@ public class SelectPropertyButton : MonoBehaviour
         if (button.CompareTag("RefreshBtt"))
         {
             selectProperty.RefreshReduceGold();
+
+            Debug.Log(attribute_1);
+
+            Animator animator_1 = attribute_1.GetComponent<Animator>();
+            Animator animator_2 = attribute_2.GetComponent<Animator>();
+            Animator animator_3 = attribute_3.GetComponent<Animator>();
+
+            animator_1.SetTrigger("drop");
+            animator_2.SetTrigger("drop");
+            animator_3.SetTrigger("drop");
+
         }
         else if (button.name == "Att1Btt")
         {
@@ -51,7 +62,13 @@ public class SelectPropertyButton : MonoBehaviour
             // Trigger the animation in line 1
             animator.SetTrigger("btnClicked");
             animator_att.SetTrigger("clicked");
-            
+
+            Animator animator_2 = attribute_2.GetComponent<Animator>();
+            Animator animator_3 = attribute_3.GetComponent<Animator>();
+
+            animator_2.SetTrigger("drop");
+            animator_3.SetTrigger("drop");
+
         }
         else if (button.name == "Att2Btt")
         {
@@ -66,7 +83,11 @@ public class SelectPropertyButton : MonoBehaviour
             animator.SetTrigger("btnClicked");
             animator_att.SetTrigger("clicked");
 
+            Animator animator_1 = attribute_1.GetComponent<Animator>();
+            Animator animator_3 = attribute_3.GetComponent<Animator>();
 
+            animator_1.SetTrigger("drop");
+            animator_3.SetTrigger("drop");
         }
         else
         {
@@ -81,7 +102,11 @@ public class SelectPropertyButton : MonoBehaviour
             animator.SetTrigger("btnClicked");
             animator_att.SetTrigger("clicked");
 
+            Animator animator_1 = attribute_1.GetComponent<Animator>();
+            Animator animator_2 = attribute_2.GetComponent<Animator>();
 
+            animator_1.SetTrigger("drop");
+            animator_2.SetTrigger("drop");
         }
 
     }

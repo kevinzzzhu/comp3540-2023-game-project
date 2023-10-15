@@ -9051,9 +9051,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   index: 0
-  attribute_1: {fileID: 0}
-  attribute_2: {fileID: 0}
-  attribute_3: {fileID: 0}
+  attribute_1: {fileID: 518289381}
+  attribute_2: {fileID: 436284444}
+  attribute_3: {fileID: 111355123}
   selectedAttribute: 
   selectedVal: 0
 --- !u!1 &1328507092
