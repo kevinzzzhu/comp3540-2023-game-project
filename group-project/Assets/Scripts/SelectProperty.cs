@@ -19,7 +19,12 @@ public class SelectProperty : MonoBehaviour
     public string att3Str;
     private int pointsLeft;
 
-    List<string> playerVar = new List<string> { "maxHp", "moveSpeed", "playerAttack", "attackSpeed", "lifeSteal", "critical", "criticalDamage" };
+    // Set max
+    private float max_moveSpeed = 10;
+    private float max_attackSpeed = 90;
+    private float max_lifeSteal = 100;
+    private float max_critical = 100;
+    private List<string> playerVar;
 
 
     public TextMeshProUGUI pointsLeftText;
@@ -60,10 +65,8 @@ public class SelectProperty : MonoBehaviour
     public void RefreshValue(int points)
     {
         player = GameObject.Find("Player").GetComponent<PlayerController>();
+        CheckMaxVariable();
 
-        valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" +
-            player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" +
-            player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
 
         // Update points
         pointsLeft = points;
@@ -77,12 +80,12 @@ public class SelectProperty : MonoBehaviour
         else
         {
             // Randomly generate variables and values
-            att1Str = playerVar[GenerateRandomNumber(0, 7)];
-            att2Str = playerVar[GenerateRandomNumber(0, 7)];
-            att3Str = playerVar[GenerateRandomNumber(0, 7)];
-            att1Val = GenerateRandomNumber(1, 10);
-            att2Val = GenerateRandomNumber(1, 10);
-            att3Val = GenerateRandomNumber(1, 10);
+            att1Str = playerVar[GenerateRandomNumber(0, playerVar.Count)];
+            att2Str = playerVar[GenerateRandomNumber(0, playerVar.Count)];
+            att3Str = playerVar[GenerateRandomNumber(0, playerVar.Count)];
+            att1Val = GenerateRandomNumber(1, VariableRange(att1Str) + 1);
+            att2Val = GenerateRandomNumber(1, VariableRange(att2Str) + 1);
+            att3Val = GenerateRandomNumber(1, VariableRange(att3Str) + 1);
 
             // Update to text
             att1Txt.text = ChangeShowTxt(att1Str) + "\n +" + att1Val;
@@ -164,9 +167,9 @@ public class SelectProperty : MonoBehaviour
 
 
 
-    public int GenerateRandomNumber(int min, int max)
+    public int GenerateRandomNumber(int min, float max)
     {
-        return UnityEngine.Random.Range(min, max);
+        return UnityEngine.Random.Range(min, (int) max);
     }
 
     public int Quality()
@@ -224,5 +227,60 @@ public class SelectProperty : MonoBehaviour
         }
 
     }
+
+
+    private void CheckMaxVariable()
+    {
+        playerVar = new List<string> { "maxHp", "moveSpeed", "playerAttack", "attackSpeed", "lifeSteal", "critical", "criticalDamage" };
+        if (player.moveSpeed >= max_moveSpeed)
+        {
+            playerVar.Remove("moveSpeed");
+        }
+        if (player.attackSpeed >= max_attackSpeed)
+        {
+            playerVar.Remove("attackSpeed");
+        }
+        if (player.lifeSteal >= max_lifeSteal)
+        {
+            playerVar.Remove("lifeSteal");
+        }
+        if (player.critical >= max_critical)
+        {
+            playerVar.Remove("critical");
+        }
+    }
+
+    private float VariableRange(string variable)
+    {
+        if (variable == "maxHp")
+        {
+            return 20;
+        }
+        else if (variable == "moveSpeed")
+        {
+            return MathF.Min(2, max_moveSpeed - player.moveSpeed);
+        }
+        else if (variable == "playerAttack")
+        {
+            return 10;
+        }
+        else if (variable == "attackSpeed")
+        {
+            return MathF.Min(5, max_attackSpeed - player.attackSpeed);
+        }
+        else if (variable == "lifeSteal")
+        {
+            return MathF.Min(5, max_lifeSteal - player.lifeSteal);
+        }
+        else if (variable == "critical")
+        {
+            return MathF.Min(5, max_critical - player.critical);
+        }
+        else
+        {
+            return 10;
+        }
+    }
+
 
 }

@@ -14063,7 +14063,7 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 812738479037526217, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
   - {fileID: 2153438316475742725, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
-  spawnInterval: 10
+  spawnInterval: 2
   gameDuration: 20
   timerText: {fileID: 1869236138}
   endGameText: {fileID: 1613840562}
@@ -16222,6 +16222,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1960959919}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: critical
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: goldText
       value: 
       objectReference: {fileID: 1715644840}
@@ -16233,6 +16237,14 @@ PrefabInstance:
       propertyPath: levelText
       value: 
       objectReference: {fileID: 293684403}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: lifeSteal
+      value: 95
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: moveSpeed
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: attackSpeed
       value: 2
