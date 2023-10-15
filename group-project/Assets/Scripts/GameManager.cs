@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
 
     public bool isGameEnd = false;
 
+    public bool isInStore = false;
+
     private int initLevel;
     private int endLevel;
 
@@ -25,6 +27,10 @@ public class GameManager : MonoBehaviour
     public GameObject levelUpScreen;
     public TextMeshProUGUI valuesText;
     private SelectProperty selectProperty;
+
+    // Get store screen
+    public GameObject storeScreen;
+    public GameObject levelUpProperty;
 
 
     // Start is called before the first frame update
@@ -73,6 +79,8 @@ public class GameManager : MonoBehaviour
 
                 // Set level up screen active, set select property values
                 levelUpScreen.SetActive(true);
+                levelUpProperty.SetActive(true);
+                storeScreen.SetActive(false);
                 selectProperty.RefreshValue(endLevel - initLevel);
 
                 // Set attribute value text
@@ -83,6 +91,11 @@ public class GameManager : MonoBehaviour
                 
             }
 
+        }
+        if (isInStore)
+        {
+            levelUpProperty.SetActive(false);
+            storeScreen.SetActive(true);
         }
 
     }
