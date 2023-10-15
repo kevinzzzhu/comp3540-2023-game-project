@@ -23,6 +23,12 @@ public class MovePlayerBullet : MonoBehaviour
         // Find all enemies
         allEnemy = GameObject.FindGameObjectsWithTag("Enemy");
 
+        if (allEnemy.Length == 0)
+        {
+            Destroy(this.gameObject);
+        }
+
+
         // Find nearest enemy
         for (int i = 0; i < allEnemy.Length; i++)
         {
@@ -41,6 +47,10 @@ public class MovePlayerBullet : MonoBehaviour
             Vector2 direction = nearestEnemy.transform.position - transform.position;
             rb = GetComponent<Rigidbody2D>();
             rb.velocity = direction.normalized * speed;
+        }
+        else
+        {
+            Destroy(this.gameObject);
         }
     }
 

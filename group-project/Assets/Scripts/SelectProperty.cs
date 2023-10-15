@@ -85,9 +85,9 @@ public class SelectProperty : MonoBehaviour
             att3Val = GenerateRandomNumber(1, 10);
 
             // Update to text
-            att1Txt.text = ChangeShowTxt(att1Str) + ": +" + att1Val;
-            att2Txt.text = ChangeShowTxt(att2Str) + ": +" + att2Val;
-            att3Txt.text = ChangeShowTxt(att3Str) + ": +" + att3Val;
+            att1Txt.text = ChangeShowTxt(att1Str) + "\n +" + att1Val;
+            att2Txt.text = ChangeShowTxt(att2Str) + "\n +" + att2Val;
+            att3Txt.text = ChangeShowTxt(att3Str) + "\n +" + att3Val;
 
             // Update border of text box according to values
             changeBorder(border_1, Quality());
