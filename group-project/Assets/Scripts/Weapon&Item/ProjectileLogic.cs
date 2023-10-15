@@ -20,6 +20,7 @@ public class ProjectileLogic : MonoBehaviour
 
                     if (weaponController.currentWeapon.lifeSteal > 0)
                     {
+                        
                         float lifeToSteal = Mathf.Round(damage * ((weaponController.currentWeapon.lifeSteal + weaponController.player.lifeSteal)/100));
                         weaponController.player.hp += lifeToSteal;
                     }

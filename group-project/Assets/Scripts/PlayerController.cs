@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     public float exp = 0f;
     public float playerAttack = 5f;
     public float gold = 0f;
-    public float lifeSteal = 0;
+    public float lifeSteal = 5;
     public float critical = 0;
     public float criticalDamage = 100;
 
