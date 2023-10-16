@@ -18,6 +18,7 @@ public class SelectProperty : MonoBehaviour
     public string att2Str;
     public string att3Str;
     private int pointsLeft;
+    private float refreshCost = 2;
 
     // Set max
     private float max_moveSpeed = 10;
@@ -34,6 +35,7 @@ public class SelectProperty : MonoBehaviour
     public TextMeshProUGUI valuesText;
     public GameObject selectScreen;
     public Button nextButton;
+    public Button refreshButton;
 
     public GameObject border_1;
     public GameObject border_2;
@@ -71,6 +73,9 @@ public class SelectProperty : MonoBehaviour
         // Update points
         pointsLeft = points;
         pointsLeftText.text = "Points Left: " + points.ToString();
+
+        // Update refresh button text
+        refreshButton.transform.Find("Text").GetComponent<TMP_Text>().text = "Refresh -$" + refreshCost;
 
         // If 0, inactive select option
         if (points == 0)
@@ -158,12 +163,21 @@ public class SelectProperty : MonoBehaviour
     public void RefreshReduceGold()
     {
         // If player has enough gold to refresh
-        if (player.gold >= 2)
+        if (player.gold >= refreshCost)
         {
-            player.gold -= 2;
+            player.gold -= refreshCost;
+
+            refreshCost = CalculateRefreshCost();
+
             RefreshValue(pointsLeft);
         }
     }
+
+    public float CalculateRefreshCost()
+    {
+        return Mathf.Round(refreshCost * 1.5f);
+    }
+
 
 
 

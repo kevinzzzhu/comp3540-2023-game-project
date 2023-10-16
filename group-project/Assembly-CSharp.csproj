@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Attribute Selection\Rotate2After.cs" />
     <Compile Include="Assets\Scripts\UIAnimController.cs" />
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
+    <Compile Include="Assets\Scripts\SwitchScenes.cs" />
     <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\SelectProperty.cs" />
@@ -82,7 +83,6 @@
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\UpdateStatus.cs" />
-    <Compile Include="Assets\Scripts\SwitchScenes.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

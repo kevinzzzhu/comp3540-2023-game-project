@@ -5737,6 +5737,7 @@ MonoBehaviour:
   valuesText: {fileID: 1803407075}
   selectScreen: {fileID: 894497991}
   nextButton: {fileID: 0}
+  refreshButton: {fileID: 1327470215}
   border_1: {fileID: 1164109899}
   border_2: {fileID: 2061648984}
   border_3: {fileID: 1928839658}
@@ -10977,7 +10978,7 @@ GameObject:
   - component: {fileID: 1610719859}
   - component: {fileID: 1610719858}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11025,8 +11026,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Refresh
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f777448810b225e4c86c39b2e60d6018, type: 2}
+  m_sharedMaterial: {fileID: 8609821507889709161, guid: f777448810b225e4c86c39b2e60d6018, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
