@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public FloorManager floorManager;
     public SpawnManager spawnManager;
+    public StoreManager storeManager;
     public int difficulty = 0;
     public int currentRound = 1;
     public int nextRound = 2;
@@ -94,10 +95,13 @@ public class GameManager : MonoBehaviour
         }
         if (isInStore)
         {
+            // Auto refresh once when starting store
+            player.gold += 2;
+            storeManager.refreshCards();
             levelUpProperty.SetActive(false);
             storeScreen.SetActive(true);
+            isInStore = false;
         }
-
     }
 
     private void CheckLevelUp()

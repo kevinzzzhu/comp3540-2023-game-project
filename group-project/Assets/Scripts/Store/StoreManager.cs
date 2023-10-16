@@ -20,8 +20,7 @@ public class StoreManager : MonoBehaviour
     public GameObject itemCard1;
     public GameObject itemCard2;
     public GameObject itemCard3;
-    public GameObject itemInventory;
-    public GameObject weaponInventory;
+    public TextMeshProUGUI goldLeft;
 
     public Button refreshButton;
     public Button weaponSelectButton1;
@@ -47,7 +46,11 @@ public class StoreManager : MonoBehaviour
     public Sprite legendarySprite;
 
     // Get player object
-    private PlayerController player;
+    public PlayerController player;
+
+    // Items and weaponsin the inventory
+    public GameObject[] inventoryItems;
+    public GameObject[] inventoryWeapons;
 
     // Start is called before the first frame update
     void Start()
@@ -67,8 +70,6 @@ public class StoreManager : MonoBehaviour
         itemSelectButton1.onClick.AddListener(equipObject1);
         itemSelectButton2.onClick.AddListener(equipObject2);
         itemSelectButton3.onClick.AddListener(equipObject3);
-        // Get player object
-        player = GameObject.Find("Player").GetComponent<PlayerController>();
     }
 
     // Load all items
@@ -93,6 +94,12 @@ public class StoreManager : MonoBehaviour
         }
     }
 
+    private void consumeGold(float gold)
+    {
+        player.gold -= gold;
+        // If not enought money...
+    }
+
     private void equipObject1()
     {
         // equip weapon
@@ -103,7 +110,7 @@ public class StoreManager : MonoBehaviour
                 if (player.weapons[i] == null)
                 {
                     player.weapons[i] = currentWeapon1;
-                    player.gold -= currentWeapon1.price;
+                    consumeGold(currentWeapon1.price);
                     Debug.Log("equipped " + currentWeapon1.name);
                     break;
                 }
@@ -117,7 +124,7 @@ public class StoreManager : MonoBehaviour
                 if (player.items[i] == null)
                 {
                     player.items[i] = currentItem1;
-                    player.gold -= currentItem1.price;
+                    consumeGold(currentItem1.price);
                     Debug.Log("equipped " + currentItem1.name);
                     break;
                 }
@@ -136,7 +143,7 @@ public class StoreManager : MonoBehaviour
                 if (player.weapons[i] == null)
                 {
                     player.weapons[i] = currentWeapon2;
-                    player.gold -= currentWeapon2.price;
+                    consumeGold(currentWeapon2.price);
                     Debug.Log("equipped " + currentWeapon2.name);
                     break;
                 }
@@ -150,7 +157,7 @@ public class StoreManager : MonoBehaviour
                 if (player.items[i] == null)
                 {
                     player.items[i] = currentItem2;
-                    player.gold -= currentItem2.price;
+                    consumeGold(currentItem2.price);
                     Debug.Log("equipped " + currentItem2.name);
                     break;
                 }
@@ -169,7 +176,7 @@ public class StoreManager : MonoBehaviour
                 if (player.weapons[i] == null)
                 {
                     player.weapons[i] = currentWeapon3;
-                    player.gold -= currentWeapon3.price;
+                    consumeGold(currentWeapon3.price);
                     Debug.Log("equipped " + currentWeapon3.name);
                     break;
                 }
@@ -183,7 +190,7 @@ public class StoreManager : MonoBehaviour
                 if (player.items[i] == null)
                 {
                     player.items[i] = currentItem3;
-                    player.gold -= currentItem3.price;
+                    consumeGold(currentItem3.price);
                     Debug.Log("equipped " + currentItem3.name);
                     break;
                 }
@@ -707,7 +714,7 @@ public class StoreManager : MonoBehaviour
         }
     }
 
-    private void refreshCards()
+    public void refreshCards()
     {
         Debug.Log("Refresh Cards");
         randomCardType();
@@ -771,13 +778,48 @@ public class StoreManager : MonoBehaviour
             }
         }
         assignToCards();
-        player.gold -= refreshCost;
+        consumeGold(refreshCost);
         loadPlayerStats();
     }
 
     // Load Gold and inventory (items and weapons)
-    private void loadPlayerStats()
-    {
+    public void loadPlayerStats()
+    { 
+        // Assign gold left
+        goldLeft.text = "Gold left: " + player.gold.ToString();
 
+        // Assign items
+        for (int i = 0; i < player.items.Length; i++)
+        {
+            for (int j = 0; j < inventoryItems.Length; j++)
+            {
+                if (player.items[i] != null)
+                {
+                    inventoryItems[i].GetComponent<Image>().sprite = player.items[i].itemSprite;
+                    inventoryItems[i].SetActive(true);
+                }
+                else
+                {
+                    inventoryItems[i].SetActive(false);
+                }
+            }
+        }
+
+        // Assign weapons
+        for (int i = 0; i < player.weapons.Length; i++)
+        {
+            for (int j = 0; j < inventoryWeapons.Length; j++)
+            {
+                if (player.weapons[i] != null)
+                {
+                    inventoryWeapons[i].GetComponent<Image>().sprite = player.weapons[i].weaponSprite;
+                    inventoryWeapons[i].SetActive(true);
+                }
+                else
+                {
+                    inventoryWeapons[i].SetActive(false);
+                }
+            }
+        }
     }
 }
