@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f0ea4862f9a7a645b6bd55db3c5387c, type: 3}
-  m_Name: Untouchable Shield
+  m_Name: Untouchable Shield 1
   m_EditorClassIdentifier: 
   weaponSprite: {fileID: -1119638910, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
   weaponName: Untouchable Shield

@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Excalibur Sword
   weaponSpecialSkill: Add 1 max hp every 5 kills
   weaponDescription: 
-  rarity: 0
+  rarity: 3
   damage: 20
   criticalChance: 0
   criticalDamage: 150
@@ -24,4 +24,4 @@ MonoBehaviour:
   knockback: 10
   range: 200
   lifeSteal: 5
-  price: 20
+  price: 100

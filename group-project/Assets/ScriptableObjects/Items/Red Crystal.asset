@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caba42d76501b2948bb27c53e20a1b2e, type: 3}
+  m_Name: Red Crystal
+  m_EditorClassIdentifier: 
+  itemSprite: {fileID: 808807376, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
+  itemName: Red Crystal
+  itemDetail: Glows with a fiery energy.
+  rarity: 0
+  hp: 0
+  damage: 2
+  speed: 0
+  attackSpeed: 5
+  knockback: 0
+  range: 0
+  critChance: 0
+  critDamage: 0
+  lifeSteal: 0
+  price: 40

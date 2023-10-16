@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f0ea4862f9a7a645b6bd55db3c5387c, type: 3}
-  m_Name: BloodyMoon
+  m_Name: Bloody Moon
   m_EditorClassIdentifier: 
   weaponSprite: {fileID: -963042467, guid: 27e7152a920ec8c49bbf3fb98bc0abaa, type: 3}
   weaponName: Bloody Moon
   weaponSpecialSkill: Drop 1 HP every kill
   weaponDescription: 
-  rarity: 1
+  rarity: 2
   damage: 5
   criticalChance: 20
   criticalDamage: 120
@@ -24,4 +24,4 @@ MonoBehaviour:
   knockback: 10
   range: 150
   lifeSteal: 5
-  price: 55
+  price: 85
