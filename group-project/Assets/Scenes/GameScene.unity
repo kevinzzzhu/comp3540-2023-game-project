@@ -14960,6 +14960,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 832511159}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: hp
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: rb
       value: 
       objectReference: {fileID: 389858192}

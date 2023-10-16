@@ -6,6 +6,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using static UnityEngine.UI.Image;
 using System;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -104,6 +105,11 @@ public class PlayerController : MonoBehaviour
         if(hp > maxHp)
         {
             hp = maxHp;
+        }
+
+        if(hp <= 0)
+        {
+            SceneManager.LoadScene(sceneName:"EndScene");
         }
 
         // Update hp, level, gold

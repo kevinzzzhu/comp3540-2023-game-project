@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public FloorManager floorManager;
     public SpawnManager spawnManager;
     public StoreManager storeManager;
-    public int difficulty = 0;
+    public int difficulty;
     public int currentRound = 1;
     public int nextRound = 2;
 
@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        difficulty = PlayerPrefs.GetInt("difficulty");
         floorManager = GetComponent<FloorManager>();
         selectProperty = GetComponent<SelectProperty>();
         InitGame();
@@ -44,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     void InitGame()
     {
+        Debug.Log(difficulty);
         floorManager.SetupScene(difficulty);
 
         player = GameObject.Find("Player").GetComponent<PlayerController>();
