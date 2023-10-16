@@ -6,13 +6,16 @@ using UnityEngine.UI;
 
 public class StoreManager : MonoBehaviour
 {
+    // Reference game manager
+    public GameManager gameManager;
+
+    // Reference select property
+    public SelectProperty selectProperty;
+
     private List<Item> items;
     private List<Weapon> weapons;
     // 0: item, 1: weapon
     public int[] cardType = new[] { 0, 0, 0 };
-
-    // Constants
-    float refreshCost = 2f;
 
     public GameObject weaponCard1;
     public GameObject weaponCard2;
@@ -29,6 +32,7 @@ public class StoreManager : MonoBehaviour
     public Button itemSelectButton1;
     public Button itemSelectButton2;
     public Button itemSelectButton3;
+    public Button nextButton;
 
     // All the current cards
     // Ether weapon or item should be null for each card
@@ -70,6 +74,7 @@ public class StoreManager : MonoBehaviour
         itemSelectButton1.onClick.AddListener(equipObject1);
         itemSelectButton2.onClick.AddListener(equipObject2);
         itemSelectButton3.onClick.AddListener(equipObject3);
+        nextButton.onClick.AddListener(nextLevel);
     }
 
     // Load all items
@@ -94,10 +99,21 @@ public class StoreManager : MonoBehaviour
         }
     }
 
-    private void consumeGold(float gold)
+    private bool consumeGold(float gold)
     {
-        player.gold -= gold;
-        // If not enought money...
+        // If not enought money
+        if (player.gold < gold)
+        {
+            Debug.Log("Not enough gold");
+            return false;
+        }
+        else player.gold -= gold;
+        return true;
+    }
+
+    private void nextLevel()
+    {
+        gameManager.nextRound += 1;
     }
 
     private void equipObject1()
@@ -109,10 +125,18 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.weapons[i] == null)
                 {
-                    player.weapons[i] = currentWeapon1;
-                    consumeGold(currentWeapon1.price);
-                    Debug.Log("equipped " + currentWeapon1.name);
+                    if (consumeGold(currentWeapon1.price))
+                    {
+                        player.weapons[i] = currentWeapon1;
+                        Debug.Log("equipped " + currentWeapon1.name);
+                    }
                     break;
+                }
+                // full inventory
+                else if (i == player.weapons.Length - 1)
+                {
+                    Debug.Log("Inventory is full");
+                    // Animation
                 }
             }
         }
@@ -123,9 +147,11 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.items[i] == null)
                 {
-                    player.items[i] = currentItem1;
-                    consumeGold(currentItem1.price);
-                    Debug.Log("equipped " + currentItem1.name);
+                    if (consumeGold(currentItem1.price))
+                    {
+                        player.items[i] = currentItem1;
+                        Debug.Log("equipped " + currentItem1.name);
+                    }
                     break;
                 }
             }
@@ -142,9 +168,11 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.weapons[i] == null)
                 {
-                    player.weapons[i] = currentWeapon2;
-                    consumeGold(currentWeapon2.price);
-                    Debug.Log("equipped " + currentWeapon2.name);
+                    if (consumeGold(currentWeapon2.price))
+                    {
+                        player.weapons[i] = currentWeapon2;
+                        Debug.Log("equipped " + currentWeapon2.name);
+                    }
                     break;
                 }
             }
@@ -156,9 +184,11 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.items[i] == null)
                 {
-                    player.items[i] = currentItem2;
-                    consumeGold(currentItem2.price);
-                    Debug.Log("equipped " + currentItem2.name);
+                    if (consumeGold(currentItem2.price))
+                    {
+                        player.items[i] = currentItem2;
+                        Debug.Log("equipped " + currentItem2.name);
+                    }
                     break;
                 }
             }
@@ -175,9 +205,11 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.weapons[i] == null)
                 {
-                    player.weapons[i] = currentWeapon3;
-                    consumeGold(currentWeapon3.price);
-                    Debug.Log("equipped " + currentWeapon3.name);
+                    if (consumeGold(currentWeapon3.price))
+                    {
+                        player.weapons[i] = currentWeapon3;
+                        Debug.Log("equipped " + currentWeapon3.name);
+                    }
                     break;
                 }
             }
@@ -189,9 +221,11 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.items[i] == null)
                 {
-                    player.items[i] = currentItem3;
-                    consumeGold(currentItem3.price);
-                    Debug.Log("equipped " + currentItem3.name);
+                    if (consumeGold(currentItem3.price))
+                    {
+                        player.items[i] = currentItem3;
+                        Debug.Log("equipped " + currentItem3.name);
+                    }
                     break;
                 }
             }
@@ -209,7 +243,7 @@ public class StoreManager : MonoBehaviour
 
     private void assignToCards()
     {
-         if (currentWeapon1 != null)
+        if (currentWeapon1 != null)
         {
             // Get weapon image and assign it to WeaponIcon object
             Image weaponImage = weaponCard1.transform.Find("WeaponIcon").GetComponent<Image>();
@@ -322,37 +356,37 @@ public class StoreManager : MonoBehaviour
                     details[i] = "+ " + currentItem1.damage.ToString() + " attack damage";
                     damageAssigned = true;
                 }
-                else if(currentItem1.speed != 0 && !speedAssigned)
+                else if (currentItem1.speed != 0 && !speedAssigned)
                 {
                     details[i] = "+ " + currentItem1.speed.ToString() + " move speed";
                     speedAssigned = true;
                 }
-                else if(currentItem1.attackSpeed != 0 && !attackSpeedAssigned)
+                else if (currentItem1.attackSpeed != 0 && !attackSpeedAssigned)
                 {
                     details[i] = "+ " + currentItem1.attackSpeed.ToString() + " attack speed";
                     attackSpeedAssigned = true;
                 }
-                else if(currentItem1.knockback != 0 && !knockbackAssigned)
+                else if (currentItem1.knockback != 0 && !knockbackAssigned)
                 {
                     details[i] = "+ " + currentItem1.lifeSteal.ToString() + " knockback";
                     knockbackAssigned = true;
                 }
-                else if(currentItem1.range != 0 && !rangeAssigned)
+                else if (currentItem1.range != 0 && !rangeAssigned)
                 {
                     details[i] = "+ " + currentItem1.range.ToString() + " range";
                     rangeAssigned = true;
                 }
-                else if(currentItem1.critChance != 0 && !critChanceAssigned)
+                else if (currentItem1.critChance != 0 && !critChanceAssigned)
                 {
                     details[i] = "+ " + currentItem1.critChance.ToString() + "% critical chance";
                     critChanceAssigned = true;
                 }
-                else if(currentItem1.critDamage != 0 && !critDamageAssigned)
+                else if (currentItem1.critDamage != 0 && !critDamageAssigned)
                 {
                     details[i] = "+ " + currentItem1.critDamage.ToString() + "% critical damage";
                     critDamageAssigned = true;
                 }
-                else if(currentItem1.lifeSteal != 0 && !lifeStealAssigned)
+                else if (currentItem1.lifeSteal != 0 && !lifeStealAssigned)
                 {
                     details[i] = "+ " + currentItem1.lifeSteal.ToString() + "% lifesteal";
                     lifeStealAssigned = true;
@@ -716,75 +750,77 @@ public class StoreManager : MonoBehaviour
 
     public void refreshCards()
     {
-        Debug.Log("Refresh Cards");
-        randomCardType();
-        for (int i = 0; i < cardType.Length; i++)
+        if (player.gold >= selectProperty.refreshCost)
         {
-            if (cardType[i] == 0)
+            Debug.Log("Refresh Cards");
+            randomCardType();
+            for (int i = 0; i < cardType.Length; i++)
             {
-                // item
-                // random item
-                int randomItem = UnityEngine.Random.Range(0, items.Count);
-                // set item card
-                if (i == 0)
+                if (cardType[i] == 0)
                 {
-                    itemCard1.SetActive(true);
-                    weaponCard1.SetActive(false);
-                    currentItem1 = items[randomItem];
-                    currentWeapon1 = null;
-                }
-                else if (i == 1)
-                {
-                    itemCard2.SetActive(true);
-                    weaponCard2.SetActive(false);
-                    currentItem2 = items[randomItem];
-                    currentWeapon2 = null;
+                    // item
+                    // random item
+                    int randomItem = UnityEngine.Random.Range(0, items.Count);
+                    // set item card
+                    if (i == 0)
+                    {
+                        itemCard1.SetActive(true);
+                        weaponCard1.SetActive(false);
+                        currentItem1 = items[randomItem];
+                        currentWeapon1 = null;
+                    }
+                    else if (i == 1)
+                    {
+                        itemCard2.SetActive(true);
+                        weaponCard2.SetActive(false);
+                        currentItem2 = items[randomItem];
+                        currentWeapon2 = null;
+                    }
+                    else
+                    {
+                        itemCard3.SetActive(true);
+                        weaponCard3.SetActive(false);
+                        currentItem3 = items[randomItem];
+                        currentWeapon3 = null;
+                    }
                 }
                 else
                 {
-                    itemCard3.SetActive(true);
-                    weaponCard3.SetActive(false);
-                    currentItem3 = items[randomItem];
-                    currentWeapon3 = null;
+                    // weapon
+                    // random weapon
+                    int randomWeapon = UnityEngine.Random.Range(0, weapons.Count);
+                    // set weapon card
+                    if (i == 0)
+                    {
+                        weaponCard1.SetActive(true);
+                        itemCard1.SetActive(false);
+                        currentWeapon1 = weapons[randomWeapon];
+                        currentItem1 = null;
+                    }
+                    else if (i == 1)
+                    {
+                        weaponCard2.SetActive(true);
+                        itemCard2.SetActive(false);
+                        currentWeapon2 = weapons[randomWeapon];
+                        currentItem2 = null;
+                    }
+                    else
+                    {
+                        weaponCard3.SetActive(true);
+                        itemCard3.SetActive(false);
+                        currentWeapon3 = weapons[randomWeapon];
+                        currentItem3 = null;
+                    }
                 }
             }
-            else
-            {
-                // weapon
-                // random weapon
-                int randomWeapon = UnityEngine.Random.Range(0, weapons.Count);
-                // set weapon card
-                if (i == 0)
-                {
-                    weaponCard1.SetActive(true);
-                    itemCard1.SetActive(false);
-                    currentWeapon1 = weapons[randomWeapon];
-                    currentItem1 = null;
-                }
-                else if (i == 1)
-                {
-                    weaponCard2.SetActive(true);
-                    itemCard2.SetActive(false);
-                    currentWeapon2 = weapons[randomWeapon];
-                    currentItem2 = null;
-                }
-                else
-                {
-                    weaponCard3.SetActive(true);
-                    itemCard3.SetActive(false);
-                    currentWeapon3 = weapons[randomWeapon];
-                    currentItem3 = null;
-                }
-            }
+            assignToCards();
         }
-        assignToCards();
-        consumeGold(refreshCost);
         loadPlayerStats();
     }
 
     // Load Gold and inventory (items and weapons)
     public void loadPlayerStats()
-    { 
+    {
         // Assign gold left
         goldLeft.text = "Gold left: " + player.gold.ToString();
 

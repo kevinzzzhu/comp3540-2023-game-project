@@ -98,7 +98,6 @@ public class GameManager : MonoBehaviour
         if (isInStore)
         {
             // Auto refresh once when starting store
-            player.gold += 2;
             storeManager.refreshCards();
             levelUpProperty.SetActive(false);
             storeScreen.SetActive(true);

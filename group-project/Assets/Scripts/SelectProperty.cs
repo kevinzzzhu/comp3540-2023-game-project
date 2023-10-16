@@ -11,6 +11,9 @@ using UnityEngine.Windows;
 
 public class SelectProperty : MonoBehaviour
 {
+    // Reference gamemanager
+    public GameManager gameManager;
+
     public float att1Val;
     public float att2Val;
     public float att3Val;
@@ -18,7 +21,7 @@ public class SelectProperty : MonoBehaviour
     public string att2Str;
     public string att3Str;
     private int pointsLeft;
-    private float refreshCost = 2;
+    public float refreshCost = 2f;
 
     // Set max
     private float max_moveSpeed = 10;
@@ -34,8 +37,8 @@ public class SelectProperty : MonoBehaviour
     public TextMeshProUGUI att3Txt;
     public TextMeshProUGUI valuesText;
     public GameObject selectScreen;
-    public Button nextButton;
-    public Button refreshButton;
+    public Button refreshButtonLevelUp;
+    public Button refreshButtonStore;
 
     public GameObject border_1;
     public GameObject border_2;
@@ -75,12 +78,15 @@ public class SelectProperty : MonoBehaviour
         pointsLeftText.text = "Points Left: " + points.ToString();
 
         // Update refresh button text
-        refreshButton.transform.Find("Text").GetComponent<TMP_Text>().text = "Refresh -$" + refreshCost;
+        refreshButtonLevelUp.transform.Find("Text").GetComponent<TMP_Text>().text = "Refresh -$" + refreshCost;
+        refreshButtonStore.transform.Find("Text (TMP)").GetComponent<TMP_Text>().text = "Refresh -$" + refreshCost;
 
         // If 0, inactive select option
         if (points == 0)
         {
             selectScreen.SetActive(false);
+            gameManager.isInStore = true;
+            
         }
         else
         {
