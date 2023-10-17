@@ -48,10 +48,12 @@ public class GameManager : MonoBehaviour
 
     public void InitGame()
     {
-        Debug.Log(difficulty);
         floorManager.SetupScene(difficulty);
 
         player = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        // Reset enemy Prefb property when restart game
+        ResetEnemy();
 
         if (spawnManager != null)
         {
@@ -127,6 +129,7 @@ public class GameManager : MonoBehaviour
 
         if (currentRound%5 == 1)
         {
+            player.hp = player.maxHp;
             spawnManager.spawnInterval *= 0.9f;
             enemy1Attr.enemySpeed = enemy1Attr.enemySpeed * 1.2f;
             enemy2Attr.enemySpeed = enemy2Attr.enemySpeed * 1.2f;
@@ -134,12 +137,27 @@ public class GameManager : MonoBehaviour
 
         enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.2f);
         enemy1Attr.enemyAttack = Mathf.Round(enemy1Attr.enemyAttack * 1.2f);
-        
-
 
         enemy2Attr.enemyHp = Mathf.Round(enemy2Attr.enemyHp * 1.2f);
         enemy2Attr.enemyAttack = Mathf.Round(enemy2Attr.enemyAttack * 1.2f);
         
+    }
+
+    public void ResetEnemy()
+    {
+        // Reset enemy Prefb property when restart game
+        Enemy enemy1Attr = enemy1.GetComponent<Enemy>();
+        Enemy enemy2Attr = enemy2.GetComponent<Enemy>();
+
+        if (currentRound  == 1)
+        {
+            enemy1Attr.enemyHp = 5;
+            enemy1Attr.enemyAttack = 5;
+            enemy1Attr.enemySpeed = 2;
+            enemy2Attr.enemyHp = 1000;
+            enemy2Attr.enemyAttack = 5;
+            enemy2Attr.enemySpeed = 2;
+        }
     }
 
 }
