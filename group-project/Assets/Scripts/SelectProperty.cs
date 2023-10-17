@@ -20,7 +20,7 @@ public class SelectProperty : MonoBehaviour
     public string att1Str;
     public string att2Str;
     public string att3Str;
-    private int pointsLeft;
+    public int pointsLeft;
     public float refreshCost = 2f;
 
     // Set max
@@ -84,8 +84,8 @@ public class SelectProperty : MonoBehaviour
         // If 0, inactive select option
         if (points == 0)
         {
-            selectScreen.SetActive(false);
-            gameManager.isInStore = true;
+            //selectScreen.SetActive(false);
+            //gameManager.isInStore = true;
             
         }
         else

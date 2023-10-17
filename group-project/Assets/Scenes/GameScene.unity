@@ -512,7 +512,7 @@ RectTransform:
   m_GameObject: {fileID: 111355123}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 688938747}
@@ -2785,7 +2785,7 @@ RectTransform:
   m_GameObject: {fileID: 436284444}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1909377604}
@@ -3037,7 +3037,7 @@ RectTransform:
   m_GameObject: {fileID: 518289381}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 366115012}
@@ -5733,6 +5733,7 @@ MonoBehaviour:
   att1Str: 
   att2Str: 
   att3Str: 
+  pointsLeft: 0
   refreshCost: 2
   pointsLeftText: {fileID: 1425011337}
   att1Txt: {fileID: 219601817}
