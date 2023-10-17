@@ -21,11 +21,12 @@ public class WeaponController : MonoBehaviour {
 
     private void Update()
     {
+        /*
         if (currentWeapon && !isFiring)
         {
             isFiring = true;
             StartCoroutine(AutoFire());
-        }
+        }*/
     }
 
     private IEnumerator AutoFire()

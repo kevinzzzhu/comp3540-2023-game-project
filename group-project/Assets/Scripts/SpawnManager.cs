@@ -80,6 +80,17 @@ public class SpawnManager : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        
+
+        // Destroy all gold
+        var goldList = GameObject.FindGameObjectsWithTag("Gold");
+        if (goldList != null)
+        {
+            foreach (var gold in goldList)
+            {
+                Destroy(gold);
+            }
+        }
+
+
     }
 }
