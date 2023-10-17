@@ -33,6 +33,9 @@ public class GameManager : MonoBehaviour
     public GameObject storeScreen;
     public GameObject levelUpProperty;
 
+    public GameObject enemy1;
+    public GameObject enemy2;
+
 
     // Start is called before the first frame update
     void Awake()
@@ -43,7 +46,7 @@ public class GameManager : MonoBehaviour
         InitGame();
     }
 
-    void InitGame()
+    public void InitGame()
     {
         Debug.Log(difficulty);
         floorManager.SetupScene(difficulty);
@@ -114,4 +117,28 @@ public class GameManager : MonoBehaviour
 
         }
     }
+
+
+    public void UpdateEnemy()
+    {
+        Enemy enemy1Attr = enemy1.GetComponent<Enemy>();
+        Enemy enemy2Attr = enemy2.GetComponent<Enemy>();
+
+        if (currentRound%5 == 1)
+        {
+            spawnManager.spawnInterval *= 0.9f;
+            enemy1Attr.enemySpeed = enemy1Attr.enemySpeed * 1.2f;
+            enemy2Attr.enemySpeed = enemy2Attr.enemySpeed * 1.2f;
+        }
+
+        enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.2f);
+        enemy1Attr.enemyAttack = Mathf.Round(enemy1Attr.enemyAttack * 1.2f);
+        
+
+
+        enemy2Attr.enemyHp = Mathf.Round(enemy2Attr.enemyHp * 1.2f);
+        enemy2Attr.enemyAttack = Mathf.Round(enemy2Attr.enemyAttack * 1.2f);
+        
+    }
+
 }

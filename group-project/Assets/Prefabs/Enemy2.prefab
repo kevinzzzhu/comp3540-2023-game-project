@@ -103,6 +103,7 @@ MonoBehaviour:
   enemyHp: 1000
   enemyAttack: 5
   enemyType: 2
+  enemySpeed: 2
   enemyProjectile: {fileID: 323413830273531561, guid: a02f9a83375a9eb48b550ae5d9994c38, type: 3}
   goldObject: {fileID: 6261932319247263469, guid: 8d5e84647848c394da181a1851acdc9a, type: 3}
   gameManager: {fileID: 0}

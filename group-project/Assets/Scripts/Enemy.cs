@@ -8,7 +8,7 @@ public class Enemy : MonoBehaviour
     public float enemyAttack = 5.0f;
     public int enemyType; // 1:close, 2:far, 3:boss
     private float enemyRange = 20.0f;
-    private float enemySpeed = 2.0f;
+    public float enemySpeed = 2.0f;
     private float stopTime = 5.0f;
 
     private Vector2 destination;

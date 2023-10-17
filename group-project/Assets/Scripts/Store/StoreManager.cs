@@ -114,6 +114,12 @@ public class StoreManager : MonoBehaviour
     private void nextLevel()
     {
         gameManager.nextRound += 1;
+        gameManager.isGameEnd = false;
+        gameManager.spawnManager.isSpawning = true;
+        gameManager.spawnManager.gameDuration = 20;
+        gameManager.levelUpScreen.SetActive(false);
+        gameManager.UpdateEnemy();
+        gameManager.InitGame();
     }
 
     private void equipObject1()

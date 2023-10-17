@@ -11,7 +11,7 @@ public class SpawnManager : MonoBehaviour
     public TextMeshProUGUI timerText;                
     public TextMeshProUGUI endGameText;              
 
-    private bool isSpawning = true;
+    public bool isSpawning = true;
 
     private GameObject enemies;
 
@@ -72,7 +72,7 @@ public class SpawnManager : MonoBehaviour
     public void EndGame()
     {
         isSpawning = false;
-        endGameText.gameObject.SetActive(true);
+        //endGameText.gameObject.SetActive(true);
         gameManager.isGameEnd = true;
 
         // destroy all enemies

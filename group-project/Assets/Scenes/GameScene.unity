@@ -5697,6 +5697,8 @@ MonoBehaviour:
   valuesText: {fileID: 1803407075}
   storeScreen: {fileID: 2045685441}
   levelUpProperty: {fileID: 894497991}
+  enemy1: {fileID: 812738479037526217, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
+  enemy2: {fileID: 2153438316475742725, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
 --- !u!4 &832511160
 Transform:
   m_ObjectHideFlags: 0
@@ -13128,6 +13130,7 @@ MonoBehaviour:
   gameDuration: 20
   timerText: {fileID: 1869236138}
   endGameText: {fileID: 1613840562}
+  isSpawning: 1
 --- !u!4 &1885047720
 Transform:
   m_ObjectHideFlags: 0
