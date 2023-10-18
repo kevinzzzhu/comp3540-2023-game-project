@@ -170,11 +170,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  speed: 5
+  attackSpeed: 2
+  maxHp: 100
   hp: 100
+  level: 1
+  exp: 0
+  playerAttack: 5
+  gold: 0
+  lifeSteal: 5
+  critical: 0
+  criticalDamage: 100
+  lvlDiff: 0
+  goldDiff: 0
+  items:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  weapons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  rb: {fileID: 0}
   playerProjectile: {fileID: 2148838576414381560, guid: 166bd2fc28d502b4fb70ec4cf56e4856, type: 3}
   hpText: {fileID: 0}
   levelText: {fileID: 0}
+  goldText: {fileID: 0}
+  healthBar: {fileID: 0}
+  healthBarCharacter: {fileID: 0}
+  gameManager: {fileID: 0}
+  uiManager: {fileID: 0}
+  animController: {fileID: 0}
+  weaponController: {fileID: 0}
 --- !u!114 &3705661318405215407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,3 +228,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc28041f0ac8732418fcbff31c76f500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameManager: {fileID: 0}
