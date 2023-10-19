@@ -84,6 +84,8 @@
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\UpdateStatus.cs" />
+    <Compile Include="Assets\Scripts\Store\SequentialAnim.cs" />
+    <Compile Include="Assets\Scripts\Store\SequentialAnim2.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,6 +43,8 @@ public class StoreManager : MonoBehaviour
     private Item currentItem1;
     private Item currentItem2;
     private Item currentItem3;
+
+    public int index_for_use = 0;
 
     // Rarity sprites
     public Sprite normalSprite;
@@ -133,7 +136,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentWeapon1.price))
                     {
-                        player.weapons[i] = currentWeapon1;
+                        index_for_use = i;
+                        weaponCard1.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.weapons[i] = currentWeapon1;
                         Debug.Log("equipped " + currentWeapon1.name);
                     }
                     break;
@@ -155,7 +160,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentItem1.price))
                     {
-                        player.items[i] = currentItem1;
+                        index_for_use = i;
+                        itemCard1.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.items[i] = currentItem1;
                         Debug.Log("equipped " + currentItem1.name);
                     }
                     break;
@@ -176,7 +183,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentWeapon2.price))
                     {
-                        player.weapons[i] = currentWeapon2;
+                        index_for_use = i;
+                        weaponCard2.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.weapons[i] = currentWeapon2;
                         Debug.Log("equipped " + currentWeapon2.name);
                     }
                     break;
@@ -192,7 +201,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentItem2.price))
                     {
-                        player.items[i] = currentItem2;
+                        index_for_use = i;
+                        itemCard2.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.items[i] = currentItem2;
                         Debug.Log("equipped " + currentItem2.name);
                     }
                     break;
@@ -213,7 +224,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentWeapon3.price))
                     {
-                        player.weapons[i] = currentWeapon3;
+                        index_for_use = i;
+                        weaponCard3.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.weapons[i] = currentWeapon3;
                         Debug.Log("equipped " + currentWeapon3.name);
                     }
                     break;
@@ -229,7 +242,9 @@ public class StoreManager : MonoBehaviour
                 {
                     if (consumeGold(currentItem3.price))
                     {
-                        player.items[i] = currentItem3;
+                        index_for_use = i;
+                        itemCard3.GetComponent<Animator>().SetTrigger("clicked");
+                        //player.items[i] = currentItem3;
                         Debug.Log("equipped " + currentItem3.name);
                     }
                     break;
@@ -237,6 +252,34 @@ public class StoreManager : MonoBehaviour
             }
         }
         loadPlayerStats();
+    }
+
+    public void AddedGameObject(GameObject card,int index)
+    {
+        if (card.name.Contains("Weapon") && card.name.Contains("1"))
+        {
+            player.weapons[index] = currentWeapon1;
+        }
+        else if (card.name.Contains("Weapon") && card.name.Contains("2"))
+        {
+            player.weapons[index] = currentWeapon2;
+        }
+        else if (card.name.Contains("Weapon") && card.name.Contains("3"))
+        {
+            player.weapons[index] = currentWeapon3;
+        }
+        else if (card.name.Contains("Item") && card.name.Contains("1"))
+        {
+            player.items[index] = currentItem1;
+        }
+        else if (card.name.Contains("Item") && card.name.Contains("2"))
+        {
+            player.items[index] = currentItem2;
+        }
+        else if (card.name.Contains("Item") && card.name.Contains("3"))
+        {
+            player.items[index] = currentItem3;
+        }
     }
 
     private void randomCardType()

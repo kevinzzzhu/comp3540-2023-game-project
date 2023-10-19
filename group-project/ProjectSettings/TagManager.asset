@@ -11,6 +11,8 @@ TagManager:
   - LV
   - UI
   - RefreshBtt
+  - WeaponTag
+  - ItemTag
   layers:
   - Default
   - TransparentFX
