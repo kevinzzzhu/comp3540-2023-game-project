@@ -156,6 +156,14 @@ public class SelectProperty : MonoBehaviour
         {
             player.lifeSteal += value;
         }
+        else if (variable == "knockBack")
+        {
+            player.knockBack += value;
+        }
+        else if (variable == "range")
+        {
+            player.range += value;
+        }
         else if (variable == "critical")
         {
             player.critical += value;
@@ -244,6 +252,14 @@ public class SelectProperty : MonoBehaviour
         else if (s == "lifeSteal")
         {
             return "Life Steal";
+        }
+        else if (s == "knockBack")
+        {
+            return "Knock Back";
+        }
+        else if (s == "range")
+        {
+            return "Range";
         }
         else if (s == "critical")
         {

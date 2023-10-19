@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
     public float playerAttack = 5f;
     public float gold = 0f;
     public float lifeSteal = 5;
+    public float knockBack = 0;
+    public float range = 0;
     public float critical = 0;
     public float criticalDamage = 100;
 
@@ -41,7 +43,7 @@ public class PlayerController : MonoBehaviour
 
     public GameManager gameManager;
     public UIManager uiManager;
-    public UIAnimController animController;
+    //public UIAnimController animController;
 
     public WeaponController weaponController;
 
@@ -53,7 +55,7 @@ public class PlayerController : MonoBehaviour
     {
         // store the initial stats in UI
         uiManager = GameObject.FindGameObjectWithTag("UI").GetComponent<UIManager>();
-        animController = GameObject.FindGameObjectWithTag("LV").GetComponent<UIAnimController>();
+        //animController = GameObject.FindGameObjectWithTag("LV").GetComponent<UIAnimController>();
         GameObject.FindGameObjectWithTag("UI").SetActive(false);
         uiManager.UpdateStats();
 

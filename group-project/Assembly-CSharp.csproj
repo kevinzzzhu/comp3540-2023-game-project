@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Attribute Selection\Rotate2After.cs" />
     <Compile Include="Assets\Scripts\UIAnimController.cs" />
     <Compile Include="Assets\Scripts\MovePlayerBullet.cs" />
+    <Compile Include="Assets\Scripts\Store\SequentialAnim.cs" />
     <Compile Include="Assets\Scripts\SwitchScenes.cs" />
     <Compile Include="Assets\Scripts\SelectPropertyButton.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
     <Compile Include="Assets\Scripts\DestroyOutOfBound.cs" />
     <Compile Include="Assets\Scripts\MoveEnemyBullet.cs" />
+    <Compile Include="Assets\Scripts\Store\SequentialAnim2.cs" />
     <Compile Include="Assets\Scripts\Store\StoreManager.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\Rotate3After.cs" />
     <Compile Include="Assets\Scripts\FloorManager.cs" />
@@ -84,8 +86,6 @@
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\UpdateStatus.cs" />
-    <Compile Include="Assets\Scripts\Store\SequentialAnim.cs" />
-    <Compile Include="Assets\Scripts\Store\SequentialAnim2.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
