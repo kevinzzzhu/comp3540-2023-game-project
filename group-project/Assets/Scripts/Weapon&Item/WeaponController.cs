@@ -4,19 +4,45 @@ using UnityEngine;
 
 public class WeaponController : MonoBehaviour {
 
-    public Weapon currentWeapon;
+    public Weapon[] currentWeapons;
     public GameObject playerProjectile;  
     private bool isFiring = false;
 
 
     public PlayerController player;
 
+    public Transform playerTransform;
     // private float hp;
+
+    private void Awake()
+    {
+        player = GameObject.Find("Player").GetComponent<PlayerController>();
+        playerTransform = GameObject.Find("Player").transform;
+
+
+        for (int i = 0; i < currentWeapons.Length; i++)
+        {
+            // Debug.Log("test");
+            Transform weaponTransform = playerTransform.Find("Weapons/weapon" + (i + 1));
+            weaponTransform.GetComponent<SpriteRenderer>().sprite = currentWeapons[i].weaponSprite;
+
+            // Debug.Log("weapon" + currentWeapons[i].weaponName);
+        }
+
+    }
 
     private void Start()
     {
-        player = GameObject.Find("Player").GetComponent<PlayerController>();
-        // hp = player.hp;
+        
+        // currentWeapons = player.weapons;
+        
+        // Transform playerTransform = GameObject.Find("Player").transform;
+
+        // Transform weapon1Transform = playerTransform.Find("Weapons/weapon1");
+
+        // weapon1Transform.GetComponent<SpriteRenderer>().sprite = currentWeapon.weaponSprite;
+
+
     }
 
     private void Update()
@@ -31,33 +57,60 @@ public class WeaponController : MonoBehaviour {
 
     private IEnumerator AutoFire()
     {
-        while (currentWeapon)
+        // while (isFiring)
+        // {
+        //     foreach (Weapon weapon in currentWeapons)
+        //     {
+        //         FireWeapon(weapon); 
+        //     }
+        //     player = GameObject.Find("Player").GetComponent<PlayerController>();
+        //     float seconds = currentWeapons[0].cooldown * (1 - player.attackSpeed / 100); 
+        //     yield return new WaitForSeconds(seconds);
+        // }
+        if(currentWeapons.Length == 0) 
         {
-            FireWeapon();
-            player = GameObject.Find("Player").GetComponent<PlayerController>();
-            float seconds = currentWeapon.cooldown * (1 - player.attackSpeed / 100);
-            yield return new WaitForSeconds(seconds);
+            Debug.LogError("No weapons in currentWeapons array");
+            yield break;  
         }
 
-        isFiring = false;
+        while (isFiring)
+        {
+            foreach (Weapon weapon in currentWeapons)
+            {
+                // get index of current weapon
+                int index = System.Array.IndexOf(currentWeapons, weapon);
+                FireWeapon(weapon, index); 
+                Debug.Log("weapon" + weapon.weaponName);
+            }
+
+            if(!player)
+            {
+                Debug.LogError("Player object is not assigned or is null");
+                yield break; 
+            }
+
+            float seconds = currentWeapons[0].cooldown * (1 - player.attackSpeed / 100); 
+            yield return new WaitForSeconds(seconds);
+        }
     }
 
-    private void FireWeapon()
+    private void FireWeapon(Weapon weapon, int index)
     {
-        LaunchProjectile();
+        Transform weaponTransform = playerTransform.Find("Weapons/weapon" + (index + 1));
+        LaunchProjectile(weapon, weaponTransform);
     }
 
-    private void LaunchProjectile()
+    private void LaunchProjectile(Weapon weapon, Transform weaponTransform)
     {
-        GameObject proj = Instantiate(playerProjectile, transform.position, transform.rotation);
+        GameObject proj = Instantiate(playerProjectile, weaponTransform.position, weaponTransform.rotation);
         ProjectileLogic projLogic = proj.AddComponent<ProjectileLogic>();
         projLogic.weaponController = this; 
-
+        projLogic.firedByWeapon = weapon;
     }
 
     public void StartFiring()
     {
-        if (currentWeapon && !isFiring)
+        if (!isFiring && currentWeapons.Length > 0)
         {
             isFiring = true;
             StartCoroutine(AutoFire());

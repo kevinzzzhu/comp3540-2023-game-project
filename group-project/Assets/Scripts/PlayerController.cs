@@ -26,7 +26,7 @@ public class PlayerController : MonoBehaviour
     public int goldDiff = 0;
 
     public Item[] items = new Item[15];
-    public Weapon[] weapons = new Weapon[6];
+    public Weapon[] weapons = new Weapon[4];
 
     public Rigidbody2D rb;
     public GameObject playerProjectile;

@@ -156,4 +156,14 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
+    public void ResumeChase()
+    {
+        // Debug.Log("ResumeChase");
+        StopCoroutine(SpawnDestination());
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.velocity = Vector2.zero;
+        Vector2.MoveTowards(transform.position, player.transform.position, enemySpeed * Time.deltaTime);
+        // }
+    }
+
 }
