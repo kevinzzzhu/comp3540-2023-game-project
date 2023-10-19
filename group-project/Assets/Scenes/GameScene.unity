@@ -1415,7 +1415,7 @@ RectTransform:
   - {fileID: 960804750}
   - {fileID: 1625570450}
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -4530,7 +4530,7 @@ RectTransform:
   m_Children:
   - {fileID: 961857477}
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 0
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -4890,7 +4890,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -6106,6 +6106,7 @@ MonoBehaviour:
   sprite_2: {fileID: 21300000, guid: 100dcbb3f572100448ac605f9f304807, type: 3}
   sprite_3: {fileID: 21300000, guid: a9810194b04b0be41a628e5928c0b606, type: 3}
   sprite_4: {fileID: 21300000, guid: 32e9d4d56d9eb124eaf803e43d0febfe, type: 3}
+  player: {fileID: 1344390599}
 --- !u!114 &832511162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8079,7 +8080,7 @@ RectTransform:
   - {fileID: 848660912}
   - {fileID: 1117644149}
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -8395,7 +8396,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -9387,7 +9388,7 @@ RectTransform:
   m_Children:
   - {fileID: 1789465895}
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -12084,7 +12085,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1625570450
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14527,7 +14528,7 @@ RectTransform:
   - {fileID: 860586251}
   - {fileID: 1500836858}
   m_Father: {fileID: 2045685442}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -15765,13 +15766,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 663959819}
   - {fileID: 1180422602}
   - {fileID: 744638285}
   - {fileID: 1168735494}
   - {fileID: 1893850071}
   - {fileID: 220101323}
   - {fileID: 1297470104}
+  - {fileID: 663959819}
   m_Father: {fileID: 1190856564}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -49,7 +49,7 @@ public class SelectProperty : MonoBehaviour
     public Sprite sprite_3;
     public Sprite sprite_4;
 
-    private PlayerController player;
+    public PlayerController player;
 
 
 

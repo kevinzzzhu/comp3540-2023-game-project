@@ -80,7 +80,7 @@ public class WeaponController : MonoBehaviour {
                 // get index of current weapon
                 int index = System.Array.IndexOf(currentWeapons, weapon);
                 FireWeapon(weapon, index); 
-                Debug.Log("weapon" + weapon.weaponName);
+                // Debug.Log("weapon" + weapon.weaponName);
             }
 
             if(!player)
