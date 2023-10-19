@@ -104,9 +104,9 @@ public class SelectProperty : MonoBehaviour
             att3Txt.text = ChangeShowTxt(att3Str) + "\n +" + att3Val;
 
             // Update border of text box according to values
-            changeBorder(border_1, Quality());
-            changeBorder(border_2, Quality());
-            changeBorder(border_3, Quality());
+            changeBorder(border_1, Quality(att1Val, VariableRange(att1Str)));
+            changeBorder(border_2, Quality(att2Val, VariableRange(att2Str)));
+            changeBorder(border_3, Quality(att3Val, VariableRange(att3Str)));
            
         }
 
@@ -192,10 +192,18 @@ public class SelectProperty : MonoBehaviour
         return UnityEngine.Random.Range(min, (int) max);
     }
 
-    public int Quality()
+    public int Quality(float target, float max)
     {
-        System.Random rand = new System.Random();
-        return rand.Next(1, 5);
+        if (target <= max * 0.4)
+        {
+            return 1;
+        } else if (max * 0.4 < target && target <= max * 0.7)
+        {
+            return 2;
+        } else if (max * 0.7 < target && target <= max * 0.9)
+        {
+            return 3;
+        } else { return 4;}
     }
 
     public void changeBorder(GameObject gameObject, int number)
