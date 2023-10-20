@@ -10,6 +10,8 @@ public class StoreManager : MonoBehaviour
     // Reference game manager
     public GameManager gameManager;
 
+    public WeaponController weaponController;
+
     // Reference select property
     public SelectProperty selectProperty;
 
@@ -69,6 +71,8 @@ public class StoreManager : MonoBehaviour
         randomCardType();
         // Load player's stats
         loadPlayerStats();
+
+        weaponController = GameObject.Find("Player").GetComponent<WeaponController>();
         // Set listeners for buttons
         refreshButton.onClick.AddListener(refreshCards);
         weaponSelectButton1.onClick.AddListener(equipObject1);
@@ -123,6 +127,7 @@ public class StoreManager : MonoBehaviour
         gameManager.levelUpScreen.SetActive(false);
         gameManager.UpdateEnemy();
         gameManager.InitGame();
+        weaponController.StartFiring();
     }
 
     private void equipObject1()

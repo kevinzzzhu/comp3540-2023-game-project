@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1369.6
     height: 809.2
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Game
   m_RootView: {fileID: 6}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -48,7 +48,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 200}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 51
+  controlID: 17
 --- !u!114 &3
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -129,7 +129,7 @@ MonoBehaviour:
   - {fileID: 13}
   - {fileID: 12}
   m_Selected: 0
-  m_LastSelected: 1
+  m_LastSelected: 2
 --- !u!114 &6
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -225,7 +225,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 200}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 20
+  controlID: 18
 --- !u!114 &10
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 82
+  controlID: 19
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -344,15 +344,18 @@ MonoBehaviour:
     - {fileID: -310094216087577469, guid: 4a42d31750843c94396652f88f73d864, type: 2}
     - {fileID: -2424378932173948648, guid: 67aa791620fc833408a1542f8e4bde44, type: 2}
     - {fileID: -4334362680520362710, guid: fd54bfbfd489363469a7cb4d786d3c7a, type: 2}
+    - {fileID: -4262171670051126843, guid: d1d9ca3b207bf344990cf62f180fcc46, type: 2}
+    - {fileID: -8624465681189576846, guid: b0b3c15f428b05247ae42b8969e885a8, type: 2}
+    - {fileID: 1673242705551062081, guid: 5fcf28bfa14929a4c94e13ff8d47c067, type: 2}
     m_ValueSerializationHelper:
-    - e00: 0.75368416
+    - e00: 0.40517402
       e01: 0
       e02: 0
-      e03: -22.684204
+      e03: 206.01125
       e10: 0
-      e11: 0.75368416
+      e11: 0.40517402
       e12: 0
-      e13: 40.336243
+      e13: 99.39409
       e20: 0
       e21: 0
       e22: 1
@@ -393,10 +396,58 @@ MonoBehaviour:
       e31: 0
       e32: 0
       e33: 1
+    - e00: 0.54800004
+      e01: 0
+      e02: 0
+      e03: 85.29996
+      e10: 0
+      e11: 0.54800004
+      e12: 0
+      e13: 4.040001
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    - e00: 0.75368416
+      e01: 0
+      e02: 0
+      e03: -22.684204
+      e10: 0
+      e11: 0.75368416
+      e12: 0
+      e13: 53.484085
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    - e00: 0.3811758
+      e01: 0
+      e02: 0
+      e03: 136.7036
+      e10: 0
+      e11: 0.3811758
+      e12: 0
+      e13: 82.22468
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: 4a42d31750843c94396652f88f73d864, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: 5fcf28bfa14929a4c94e13ff8d47c067, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: -310094216087577469, guid: 4a42d31750843c94396652f88f73d864, type: 2}
+  - m_Target: {fileID: 1673242705551062081, guid: 5fcf28bfa14929a4c94e13ff8d47c067, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -406,7 +457,7 @@ MonoBehaviour:
   m_MiniTool: 0
   m_LockTracker:
     m_IsLocked: 0
-  m_CurrentEditor: 0
+  m_CurrentEditor: 1
   m_LayerEditor:
     m_SelectedLayerIndex: 0
 --- !u!114 &14
@@ -449,23 +500,23 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts
+    - Assets/Scripts/Store
     m_Globs: []
     m_OriginalText: 
     m_FilterByTypeIntersection: 0
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scripts
+  - Assets/Scripts/Store
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\Songshen\comp3540-2023-game-project\group-project
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
-    m_SelectedIDs: b66a0000
-    m_LastClickedID: 27318
-    m_ExpandedIDs: 00000000b66a0000b86a0000e86a000000ca9a3b
+    m_SelectedIDs: fe6a0000
+    m_LastClickedID: 27390
+    m_ExpandedIDs: 00000000d86a0000da6a0000ee6a000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -493,7 +544,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000b66a0000b86a0000
+    m_ExpandedIDs: 00000000d86a0000da6a0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -585,7 +636,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 541.60004
+  m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:
@@ -623,9 +674,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: ee1f0000
+      m_SelectedIDs: 201e0000
       m_LastClickedID: 0
-      m_ExpandedIDs: 2efbffff8e61000066630000
+      m_ExpandedIDs: 2efbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -682,8 +733,8 @@ MonoBehaviour:
       floating: 0
       collapsed: 0
       displayed: 1
-      snapOffset: {x: 0, y: 0}
-      snapOffsetDelta: {x: -99.20001, y: -26}
+      snapOffset: {x: -101, y: -26}
+      snapOffsetDelta: {x: 0, y: 0}
       snapCorner: 3
       id: Tool Settings
       index: 0
@@ -930,9 +981,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: 985.78217, y: 845.2159, z: 1.2123165}
+    m_Target: {x: 1230.96, y: -3070.2446, z: -67.74107}
     speed: 2
-    m_Value: {x: 998.07465, y: 863.42523, z: 0.75042665}
+    m_Value: {x: 1230.96, y: -3070.2446, z: -67.74107}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -983,9 +1034,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 980.2224
+    m_Target: 6875.813
     speed: 2
-    m_Value: 1026.4109
+    m_Value: 6875.813
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1070,9 +1121,9 @@ MonoBehaviour:
     m_VAllowExceedBaseRangeMax: 1
     m_ScaleWithWindow: 0
     m_HSlider: 0
-    m_VSlider: 1
+    m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 1
+    m_EnableMouseInput: 0
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
