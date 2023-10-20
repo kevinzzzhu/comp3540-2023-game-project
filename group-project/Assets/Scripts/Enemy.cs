@@ -45,7 +45,8 @@ public class Enemy : MonoBehaviour
             enemieBullets = new GameObject("EnemieBullets");
         }
 
-        if (enemyType == 2){
+        if (enemyType == 2 || enemyType == 3)
+        {
 
             // // Generate attack
             // InvokeRepeating("SpawnAttack", 0, spawnInterval);
