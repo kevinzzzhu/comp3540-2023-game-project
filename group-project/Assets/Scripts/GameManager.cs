@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject enemy1;
     public GameObject enemy2;
+    public GameObject boss;
 
 
     // Start is called before the first frame update
@@ -126,6 +127,7 @@ public class GameManager : MonoBehaviour
     {
         Enemy enemy1Attr = enemy1.GetComponent<Enemy>();
         Enemy enemy2Attr = enemy2.GetComponent<Enemy>();
+        Enemy bossAttr = boss.GetComponent<Enemy>();
 
         if (currentRound%5 == 1)
         {
@@ -133,6 +135,9 @@ public class GameManager : MonoBehaviour
             spawnManager.spawnInterval *= 0.9f;
             enemy1Attr.enemySpeed = enemy1Attr.enemySpeed * 1.2f;
             enemy2Attr.enemySpeed = enemy2Attr.enemySpeed * 1.2f;
+
+            bossAttr.enemyHp = Mathf.Round((bossAttr.enemyHp * 1.5f) / 10) * 10;
+            bossAttr.enemyAttack = Mathf.Round(bossAttr.enemyAttack * 1.2f);
         }
 
         enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.2f);
@@ -148,15 +153,22 @@ public class GameManager : MonoBehaviour
         // Reset enemy Prefb property when restart game
         Enemy enemy1Attr = enemy1.GetComponent<Enemy>();
         Enemy enemy2Attr = enemy2.GetComponent<Enemy>();
+        Enemy bossAttr = boss.GetComponent<Enemy>();
 
         if (currentRound  == 1)
         {
             enemy1Attr.enemyHp = 5;
             enemy1Attr.enemyAttack = 5;
             enemy1Attr.enemySpeed = 2;
+
             enemy2Attr.enemyHp = 1000;
             enemy2Attr.enemyAttack = 5;
             enemy2Attr.enemySpeed = 2;
+
+            bossAttr.enemyHp = 50;
+            bossAttr.enemyAttack = 10;
+            bossAttr.enemySpeed = 0.2f;
+
         }
     }
 

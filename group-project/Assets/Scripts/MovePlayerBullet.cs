@@ -11,7 +11,7 @@ public class MovePlayerBullet : MonoBehaviour
     private PlayerController playerVar;
     public GameObject goldObject;
 
-    private float speed = 5.0f;
+    private float speed = 10.0f;
 
 
 

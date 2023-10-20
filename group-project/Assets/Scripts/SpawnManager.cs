@@ -2,10 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class SpawnManager : MonoBehaviour
 {
-    public GameObject[] enemyPrefabs;         
+    public GameObject[] enemyPrefabs;
+    public GameObject bossPrefab;
     public float spawnInterval = 1.0f;     
     public int gameDuration;         
     public TextMeshProUGUI timerText;                
@@ -32,6 +34,14 @@ public class SpawnManager : MonoBehaviour
 
     private IEnumerator SpawnEnemies()
     {
+        // Generate boss every 5 rounds
+        
+        if (gameManager.currentRound % 5 == 0)
+        {
+            Instantiate(bossPrefab, GenerateRandomPosition(), Quaternion.identity);
+        }
+
+
         while (isSpawning)
         {
             GameObject randomEnemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
@@ -72,8 +82,21 @@ public class SpawnManager : MonoBehaviour
     public void EndGame()
     {
         isSpawning = false;
-        //endGameText.gameObject.SetActive(true);
         gameManager.isGameEnd = true;
+
+        // Check boss hp
+        if (gameManager.currentRound % 5 == 0)
+        {
+            GameObject[] allEnemy = GameObject.FindGameObjectsWithTag("Enemy");
+            foreach (GameObject enemy in allEnemy)
+            {
+                Enemy enemyAttr = enemy.GetComponent<Enemy>();
+                if (enemyAttr.enemyType == 3)
+                {
+                    SceneManager.LoadScene(sceneName: "EndScene");
+                }
+            }
+        }
 
         // destroy all enemies
         foreach (Transform child in enemies.transform)
