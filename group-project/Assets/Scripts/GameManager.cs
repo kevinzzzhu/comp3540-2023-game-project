@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     public SpawnManager spawnManager;
     public StoreManager storeManager;
     public int difficulty;
+    public int tutorial;
+
     public int currentRound = 1;
     public int nextRound = 2;
 
@@ -42,6 +44,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         difficulty = PlayerPrefs.GetInt("difficulty");
+        tutorial = PlayerPrefs.GetInt("tutorial");
         floorManager = GetComponent<FloorManager>();
         selectProperty = GetComponent<SelectProperty>();
         InitGame();

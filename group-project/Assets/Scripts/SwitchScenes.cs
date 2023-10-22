@@ -8,6 +8,7 @@ public class SwitchScenes : MonoBehaviour
 {
     public GameObject initialScreen;
     public GameObject difficultyScreen;
+    public GameObject tutorialScreen;
 
 
     // Start is called before the first frame update
@@ -30,10 +31,27 @@ public class SwitchScenes : MonoBehaviour
 
     public void PlayGame()
     {
-        // Inactivate start and tutorial button
-        // Activate difficulty button
-        //SceneManager.LoadScene(sceneName: "GameScene");
+        // Inactivate start button
+        // Activate tutorial buttons
         initialScreen.SetActive(false);
+        tutorialScreen.SetActive(true);
+    }
+
+
+    public void SetTutorialTrue()
+    {
+        // Inactivate tutorial button
+        // Activate difficulty button
+        // Set tutorial attribute
+        PlayerPrefs.SetInt("tutorial", 1);
+        tutorialScreen.SetActive(false);
+        difficultyScreen.SetActive(true);
+    }
+
+    public void SetTutorialFalse()
+    {
+        PlayerPrefs.SetInt("tutorial", 0);
+        tutorialScreen.SetActive(false);
         difficultyScreen.SetActive(true);
     }
 
