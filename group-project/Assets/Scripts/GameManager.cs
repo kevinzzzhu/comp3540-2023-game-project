@@ -39,6 +39,11 @@ public class GameManager : MonoBehaviour
     public GameObject enemy2;
     public GameObject boss;
 
+    // Get tutorial
+    public GameObject gameTutorial;
+    public GameObject propertyTutorial;
+    public GameObject shopTutorial;
+
 
     // Start is called before the first frame update
     void Awake()
@@ -67,6 +72,13 @@ public class GameManager : MonoBehaviour
             // spawnManager.StartSpawning();
             Debug.Log("Spawn Enemies");
         }
+
+        // If need tutorial, active game tutorial
+        if (tutorial == 1 && currentRound == 1)
+        {
+            gameTutorial.SetActive(true);
+        }
+
     }
 
     // Update is called once per frame
@@ -84,11 +96,12 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("Level Up!");
 
-
-                valuesText.text = player.level + "\n" + "\n" + player.gold + "\n" + "\n" + player.maxHp + "\n" + "\n" +
-                    player.moveSpeed + "\n" + "\n" + player.playerAttack + "\n" + "\n" + player.attackSpeed + "\n" + "\n" + 
-                    player.lifeSteal + "\n" + "\n" + player.critical + "\n" + "\n" + player.criticalDamage;
-
+                // Inactive game tutorial, active select property tutorial
+                if (tutorial == 1 && currentRound == 2)
+                {
+                    gameTutorial.SetActive(false);
+                    propertyTutorial.SetActive(true);
+                }
 
                 // Set level up screen active, set select property values
                 levelUpScreen.SetActive(true);
@@ -112,6 +125,13 @@ public class GameManager : MonoBehaviour
             levelUpProperty.SetActive(false);
             storeScreen.SetActive(true);
             isInStore = false;
+
+            if (tutorial == 1 && currentRound == 2)
+            {
+                propertyTutorial.SetActive(false);
+                shopTutorial.SetActive(true);
+            }
+
         }
     }
 

@@ -61,9 +61,15 @@ public class StoreManager : MonoBehaviour
     public GameObject[] inventoryItems;
     public GameObject[] inventoryWeapons;
 
+    // Get tutorial
+    public GameObject shopTutorial;
+
     // Start is called before the first frame update
     void Start()
     {
+
+
+
         // load all items
         loadItems();
         loadWeapons();
@@ -120,6 +126,11 @@ public class StoreManager : MonoBehaviour
 
     private void nextLevel()
     {
+        if (gameManager.tutorial == 1 && gameManager.currentRound == 2)
+        {
+            shopTutorial.SetActive(false);
+        }
+
         gameManager.nextRound += 1;
         gameManager.isGameEnd = false;
         gameManager.spawnManager.isSpawning = true;
