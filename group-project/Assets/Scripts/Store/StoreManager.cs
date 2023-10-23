@@ -4,6 +4,7 @@ using TMPro;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class StoreManager : MonoBehaviour
 {
@@ -36,6 +37,7 @@ public class StoreManager : MonoBehaviour
     public Button itemSelectButton2;
     public Button itemSelectButton3;
     public Button nextButton;
+    public Button sellButton;
 
     // All the current cards
     // Ether weapon or item should be null for each card
@@ -45,6 +47,8 @@ public class StoreManager : MonoBehaviour
     private Item currentItem1;
     private Item currentItem2;
     private Item currentItem3;
+    private Item currentChosenItem;
+    private Weapon currentChosenWeapon;
 
     public int index_for_use = 0;
 
@@ -60,6 +64,8 @@ public class StoreManager : MonoBehaviour
     // Items and weaponsin the inventory
     public GameObject[] inventoryItems;
     public GameObject[] inventoryWeapons;
+    public GameObject[] inventoryWeaponDetails;
+    public GameObject[] inventoryItemDetails;
 
     // Get tutorial
     public GameObject shopTutorial;
@@ -67,9 +73,6 @@ public class StoreManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
-
-
         // load all items
         loadItems();
         loadWeapons();
@@ -77,6 +80,11 @@ public class StoreManager : MonoBehaviour
         randomCardType();
         // Load player's stats
         loadPlayerStats();
+
+        inventoryWeaponDetails[0].SetActive(false);
+        inventoryWeaponDetails[1].SetActive(false);
+        inventoryWeaponDetails[2].SetActive(false);
+        inventoryWeaponDetails[3].SetActive(false);
 
         weaponController = GameObject.Find("Player").GetComponent<WeaponController>();
         // Set listeners for buttons
@@ -88,6 +96,204 @@ public class StoreManager : MonoBehaviour
         itemSelectButton2.onClick.AddListener(equipObject2);
         itemSelectButton3.onClick.AddListener(equipObject3);
         nextButton.onClick.AddListener(nextLevel);
+        sellButton.onClick.AddListener(sellObject);
+
+    }
+
+    // Sell item
+    private void sellObject()
+    {
+
+    }
+
+    public void callweaponDetails1()
+    {
+        Debug.Log("called1");
+        inventoryWeaponDetails[0].SetActive(true);
+        inventoryWeaponDetails[1].SetActive(false);
+        inventoryWeaponDetails[2].SetActive(false);
+        inventoryWeaponDetails[3].SetActive(false);
+        currentChosenWeapon = player.weapons[0];
+        currentChosenItem = null;
+
+        // Get weapon details and assign it
+        // Get weapon damage and assign it to Att1Dmg object
+        TMP_Text weaponDamage = inventoryWeaponDetails[0].transform.Find("Att1Dmg").GetComponent<TMP_Text>();
+        weaponDamage.text = "ATTACK DAMAGE: " + currentChosenWeapon.damage.ToString();
+        // Get weapon cooldown and assign it to Att1Cooldown object
+        TMP_Text weaponCooldown = inventoryWeaponDetails[0].transform.Find("Att1Cooldown").GetComponent<TMP_Text>();
+        weaponCooldown.text = "Cooldown: " + currentChosenWeapon.cooldown.ToString() + " s";
+        // Get weapon range and assign it to Att1Range object
+        TMP_Text weaponRange = inventoryWeaponDetails[0].transform.Find("Att1Range").GetComponent<TMP_Text>();
+        System.String rangeType;
+        if (currentChosenWeapon.range < 250) // this is a melee weapon TODO: change this later
+        {
+            rangeType = "Melee";
+        }
+        else
+        {
+            rangeType = "Ranged";
+        }
+        weaponRange.text = "Range: " + currentChosenWeapon.range.ToString() + " (" + rangeType + ")";
+        // Get weapon knockback and assign it to Att1Knockback object
+        TMP_Text weaponKnockback = inventoryWeaponDetails[0].transform.Find("Att1Knockback").GetComponent<TMP_Text>();
+        weaponKnockback.text = "Knockback: " + currentChosenWeapon.knockback.ToString();
+        // Get weapon lifesteal and assign it to Att1LifeSteal object
+        TMP_Text weaponLifeSteal = inventoryWeaponDetails[0].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>();
+        weaponLifeSteal.text = "Lifesteal: " + currentChosenWeapon.lifeSteal.ToString() + "%";
+        // Get weapon critical and assign it to Att1Critical object
+        TMP_Text weaponCritical = inventoryWeaponDetails[0].transform.Find("Att1Critical").GetComponent<TMP_Text>();
+        weaponCritical.text = "Critical: " + currentChosenWeapon.criticalChance.ToString() + "%";
+        // Get weapon special and assign it to Att1Discription object
+        TMP_Text weaponSpecial = inventoryWeaponDetails[0].transform.Find("Att1Discription").GetComponent<TMP_Text>();
+        weaponSpecial.text = currentChosenWeapon.weaponSpecialSkill;
+        // Get weapon price and assign it to Price object
+        TMP_Text weaponPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        weaponPrice.text = "Sell    + " + Math.Ceiling(currentChosenWeapon.price/2);
+    }
+
+    public void callweaponDetails2()
+    {
+        Debug.Log("called2");
+        inventoryWeaponDetails[0].SetActive(false);
+        inventoryWeaponDetails[1].SetActive(true);
+        inventoryWeaponDetails[2].SetActive(false);
+        inventoryWeaponDetails[3].SetActive(false);
+        currentChosenWeapon = player.weapons[1];
+        currentChosenItem = null;
+
+        // Get weapon details and assign it
+        // Get weapon damage and assign it to Att1Dmg object
+        TMP_Text weaponDamage = inventoryWeaponDetails[1].transform.Find("Att1Dmg").GetComponent<TMP_Text>();
+        weaponDamage.text = "ATTACK DAMAGE: " + currentChosenWeapon.damage.ToString();
+        // Get weapon cooldown and assign it to Att1Cooldown object
+        TMP_Text weaponCooldown = inventoryWeaponDetails[1].transform.Find("Att1Cooldown").GetComponent<TMP_Text>();
+        weaponCooldown.text = "Cooldown: " + currentChosenWeapon.cooldown.ToString() + " s";
+        // Get weapon range and assign it to Att1Range object
+        TMP_Text weaponRange = inventoryWeaponDetails[1].transform.Find("Att1Range").GetComponent<TMP_Text>();
+        System.String rangeType;
+        if (currentChosenWeapon.range < 250) // this is a melee weapon TODO: change this later
+        {
+            rangeType = "Melee";
+        }
+        else
+        {
+            rangeType = "Ranged";
+        }
+        weaponRange.text = "Range: " + currentChosenWeapon.range.ToString() + " (" + rangeType + ")";
+        // Get weapon knockback and assign it to Att1Knockback object
+        TMP_Text weaponKnockback = inventoryWeaponDetails[1].transform.Find("Att1Knockback").GetComponent<TMP_Text>();
+        weaponKnockback.text = "Knockback: " + currentChosenWeapon.knockback.ToString();
+        // Get weapon lifesteal and assign it to Att1LifeSteal object
+        TMP_Text weaponLifeSteal = inventoryWeaponDetails[1].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>();
+        weaponLifeSteal.text = "Lifesteal: " + currentChosenWeapon.lifeSteal.ToString() + "%";
+        // Get weapon critical and assign it to Att1Critical object
+        TMP_Text weaponCritical = inventoryWeaponDetails[1].transform.Find("Att1Critical").GetComponent<TMP_Text>();
+        weaponCritical.text = "Critical: " + currentChosenWeapon.criticalChance.ToString() + "%";
+        // Get weapon special and assign it to Att1Discription object
+        TMP_Text weaponSpecial = inventoryWeaponDetails[1].transform.Find("Att1Discription").GetComponent<TMP_Text>();
+        weaponSpecial.text = currentChosenWeapon.weaponSpecialSkill;
+        // Get weapon price and assign it to Price object
+        TMP_Text weaponPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        weaponPrice.text = "Sell    + " + Math.Ceiling(currentChosenWeapon.price / 2);
+    }
+
+    public void callweaponDetails3()
+    {
+        Debug.Log("called3");
+        inventoryWeaponDetails[0].SetActive(false);
+        inventoryWeaponDetails[1].SetActive(false);
+        inventoryWeaponDetails[2].SetActive(true);
+        inventoryWeaponDetails[3].SetActive(false);
+        currentChosenWeapon = player.weapons[2];
+        currentChosenItem = null;
+
+        // Get weapon details and assign it
+        // Get weapon damage and assign it to Att1Dmg object
+        TMP_Text weaponDamage = inventoryWeaponDetails[2].transform.Find("Att1Dmg").GetComponent<TMP_Text>();
+        weaponDamage.text = "ATTACK DAMAGE: " + currentChosenWeapon.damage.ToString();
+        // Get weapon cooldown and assign it to Att1Cooldown object
+        TMP_Text weaponCooldown = inventoryWeaponDetails[2].transform.Find("Att1Cooldown").GetComponent<TMP_Text>();
+        weaponCooldown.text = "Cooldown: " + currentChosenWeapon.cooldown.ToString() + " s";
+        // Get weapon range and assign it to Att1Range object
+        TMP_Text weaponRange = inventoryWeaponDetails[2].transform.Find("Att1Range").GetComponent<TMP_Text>();
+        System.String rangeType;
+        if (currentChosenWeapon.range < 250) // this is a melee weapon TODO: change this later
+        {
+            rangeType = "Melee";
+        }
+        else
+        {
+            rangeType = "Ranged";
+        }
+        weaponRange.text = "Range: " + currentChosenWeapon.range.ToString() + " (" + rangeType + ")";
+        // Get weapon knockback and assign it to Att1Knockback object
+        TMP_Text weaponKnockback = inventoryWeaponDetails[2].transform.Find("Att1Knockback").GetComponent<TMP_Text>();
+        weaponKnockback.text = "Knockback: " + currentChosenWeapon.knockback.ToString();
+        // Get weapon lifesteal and assign it to Att1LifeSteal object
+        TMP_Text weaponLifeSteal = inventoryWeaponDetails[2].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>();
+        weaponLifeSteal.text = "Lifesteal: " + currentChosenWeapon.lifeSteal.ToString() + "%";
+        // Get weapon critical and assign it to Att1Critical object
+        TMP_Text weaponCritical = inventoryWeaponDetails[2].transform.Find("Att1Critical").GetComponent<TMP_Text>();
+        weaponCritical.text = "Critical: " + currentChosenWeapon.criticalChance.ToString() + "%";
+        // Get weapon special and assign it to Att1Discription object
+        TMP_Text weaponSpecial = inventoryWeaponDetails[2].transform.Find("Att1Discription").GetComponent<TMP_Text>();
+        weaponSpecial.text = currentChosenWeapon.weaponSpecialSkill;
+        // Get weapon price and assign it to Price object
+        TMP_Text weaponPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        weaponPrice.text = "Sell    + " + Math.Ceiling(currentChosenWeapon.price / 2);
+    }
+
+    public void callweaponDetails4()
+    {
+        Debug.Log("called4");
+        inventoryWeaponDetails[0].SetActive(false);
+        inventoryWeaponDetails[1].SetActive(false);
+        inventoryWeaponDetails[2].SetActive(false);
+        inventoryWeaponDetails[3].SetActive(true);
+        currentChosenWeapon = player.weapons[3];
+        currentChosenItem = null;
+
+        // Get weapon details and assign it
+        // Get weapon damage and assign it to Att1Dmg object
+        TMP_Text weaponDamage = inventoryWeaponDetails[3].transform.Find("Att1Dmg").GetComponent<TMP_Text>();
+        weaponDamage.text = "ATTACK DAMAGE: " + currentChosenWeapon.damage.ToString();
+        // Get weapon cooldown and assign it to Att1Cooldown object
+        TMP_Text weaponCooldown = inventoryWeaponDetails[3].transform.Find("Att1Cooldown").GetComponent<TMP_Text>();
+        weaponCooldown.text = "Cooldown: " + currentChosenWeapon.cooldown.ToString() + " s";
+        // Get weapon range and assign it to Att1Range object
+        TMP_Text weaponRange = inventoryWeaponDetails[3].transform.Find("Att1Range").GetComponent<TMP_Text>();
+        System.String rangeType;
+        if (currentChosenWeapon.range < 250) // this is a melee weapon TODO: change this later
+        {
+            rangeType = "Melee";
+        }
+        else
+        {
+            rangeType = "Ranged";
+        }
+        weaponRange.text = "Range: " + currentChosenWeapon.range.ToString() + " (" + rangeType + ")";
+        // Get weapon knockback and assign it to Att1Knockback object
+        TMP_Text weaponKnockback = inventoryWeaponDetails[3].transform.Find("Att1Knockback").GetComponent<TMP_Text>();
+        weaponKnockback.text = "Knockback: " + currentChosenWeapon.knockback.ToString();
+        // Get weapon lifesteal and assign it to Att1LifeSteal object
+        TMP_Text weaponLifeSteal = inventoryWeaponDetails[3].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>();
+        weaponLifeSteal.text = "Lifesteal: " + currentChosenWeapon.lifeSteal.ToString() + "%";
+        // Get weapon critical and assign it to Att1Critical object
+        TMP_Text weaponCritical = inventoryWeaponDetails[3].transform.Find("Att1Critical").GetComponent<TMP_Text>();
+        weaponCritical.text = "Critical: " + currentChosenWeapon.criticalChance.ToString() + "%";
+        // Get weapon special and assign it to Att1Discription object
+        TMP_Text weaponSpecial = inventoryWeaponDetails[3].transform.Find("Att1Discription").GetComponent<TMP_Text>();
+        weaponSpecial.text = currentChosenWeapon.weaponSpecialSkill;
+        // Get weapon price and assign it to Price object
+        TMP_Text weaponPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        weaponPrice.text = "Sell    + " + Math.Ceiling(currentChosenWeapon.price / 2);
+    }
+
+    public void callitemDetails1()
+    {
+       Debug.Log("called");
+
     }
 
     // Load all items
