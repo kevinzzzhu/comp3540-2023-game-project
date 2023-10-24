@@ -90,8 +90,9 @@ public class GameManager : MonoBehaviour
     {
         if (isGameEnd && currentRound < nextRound)
         {
-            
+            Debug.Log("Round Ends");
             player.weaponController.StopFiring();
+            selectProperty.resetRefreshCost(currentRound);
             CheckLevelUp();
             spawnManager.EndGame();
             currentRound = nextRound;
@@ -121,11 +122,29 @@ public class GameManager : MonoBehaviour
                 
             }
 
+            else
+            {
+                // Auto refresh once when starting store
+                levelUpScreen.SetActive(true);
+                storeManager.initialSetupDetails();
+                storeManager.refreshCardsNoCost();
+                levelUpProperty.SetActive(false);
+                storeScreen.SetActive(true);
+                isInStore = false;
+
+                if (tutorial == 1 && currentRound == 2)
+                {
+                    propertyTutorial.SetActive(false);
+                    shopTutorial.SetActive(true);
+                }
+            }
+
         }
         if (isInStore)
         {
             // Auto refresh once when starting store
-            storeManager.refreshCards();
+            storeManager.initialSetupDetails();
+            storeManager.refreshCardsNoCost();
             levelUpProperty.SetActive(false);
             storeScreen.SetActive(true);
             isInStore = false;

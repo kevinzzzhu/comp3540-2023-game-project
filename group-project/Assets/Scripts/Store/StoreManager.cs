@@ -81,10 +81,7 @@ public class StoreManager : MonoBehaviour
         // Load player's stats
         loadPlayerStats();
 
-        inventoryWeaponDetails[0].SetActive(false);
-        inventoryWeaponDetails[1].SetActive(false);
-        inventoryWeaponDetails[2].SetActive(false);
-        inventoryWeaponDetails[3].SetActive(false);
+        initialSetupDetails();
 
         weaponController = GameObject.Find("Player").GetComponent<WeaponController>();
         // Set listeners for buttons
@@ -100,19 +97,97 @@ public class StoreManager : MonoBehaviour
 
     }
 
+    public void initialSetupDetails()
+    {
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            inventoryItemDetails[i].SetActive(false);
+        }
+        for (int i = 0; i < inventoryWeaponDetails.Length; i++)
+        {
+            inventoryWeaponDetails[i].SetActive(false);
+        }
+        sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+    }
+
     // Sell item
     private void sellObject()
     {
+        if (currentChosenItem != null)
+        {
+            player.gold += (int)Math.Ceiling(currentChosenItem.price / 2);
 
+            for (int i = 0; i < player.items.Length; i++)
+            {
+                if (player.items[i] == currentChosenItem)
+                {
+                    player.items[i] = null;
+                    break;
+                }
+            }
+
+            currentChosenItem = null;
+            currentChosenWeapon = null;
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            initialSetupDetails();
+            loadPlayerStats();
+            return;
+        }
+        else if (currentChosenWeapon != null)
+        {
+            player.gold += (int)Math.Ceiling(currentChosenWeapon.price / 2);
+
+            for (int i = 0; i < player.weapons.Length; i++)
+            {
+                if (player.weapons[i] == currentChosenWeapon)
+                {
+                    player.weapons[i] = null;
+                    break;
+                }
+            }
+
+            currentChosenItem = null;
+            currentChosenWeapon = null;
+            initialSetupDetails();
+            loadPlayerStats();
+            return;
+        }
     }
 
     public void callweaponDetails1()
     {
-        Debug.Log("called1");
+        if (inventoryWeaponDetails[0].activeSelf)
+        {
+            inventoryWeaponDetails[0].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
         inventoryWeaponDetails[0].SetActive(true);
         inventoryWeaponDetails[1].SetActive(false);
         inventoryWeaponDetails[2].SetActive(false);
         inventoryWeaponDetails[3].SetActive(false);
+
+        if (player.weapons[0] == null) {
+            inventoryWeaponDetails[0].transform.Find("Att1Dmg").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1Cooldown").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1Range").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1Knockback").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1Critical").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[0].transform.Find("Att1Discription").GetComponent<TMP_Text>().text = "";
+
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
         currentChosenWeapon = player.weapons[0];
         currentChosenItem = null;
 
@@ -154,11 +229,39 @@ public class StoreManager : MonoBehaviour
 
     public void callweaponDetails2()
     {
-        Debug.Log("called2");
+        if (inventoryWeaponDetails[1].activeSelf)
+        {
+            inventoryWeaponDetails[1].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
         inventoryWeaponDetails[0].SetActive(false);
         inventoryWeaponDetails[1].SetActive(true);
         inventoryWeaponDetails[2].SetActive(false);
         inventoryWeaponDetails[3].SetActive(false);
+
+        if (player.weapons[1] == null)
+        {
+            inventoryWeaponDetails[1].transform.Find("Att1Dmg").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1Cooldown").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1Range").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1Knockback").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1Critical").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[1].transform.Find("Att1Discription").GetComponent<TMP_Text>().text = "";
+
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
         currentChosenWeapon = player.weapons[1];
         currentChosenItem = null;
 
@@ -200,11 +303,38 @@ public class StoreManager : MonoBehaviour
 
     public void callweaponDetails3()
     {
-        Debug.Log("called3");
+        if (inventoryWeaponDetails[2].activeSelf)
+        {
+            inventoryWeaponDetails[2].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
         inventoryWeaponDetails[0].SetActive(false);
         inventoryWeaponDetails[1].SetActive(false);
         inventoryWeaponDetails[2].SetActive(true);
         inventoryWeaponDetails[3].SetActive(false);
+
+        if (player.weapons[2] == null)
+        {
+            inventoryWeaponDetails[2].transform.Find("Att1Dmg").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1Cooldown").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1Range").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1Knockback").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1Critical").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[2].transform.Find("Att1Discription").GetComponent<TMP_Text>().text = "";
+
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
         currentChosenWeapon = player.weapons[2];
         currentChosenItem = null;
 
@@ -246,11 +376,39 @@ public class StoreManager : MonoBehaviour
 
     public void callweaponDetails4()
     {
-        Debug.Log("called4");
+        if (inventoryWeaponDetails[3].activeSelf)
+        {
+            inventoryWeaponDetails[3].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
         inventoryWeaponDetails[0].SetActive(false);
         inventoryWeaponDetails[1].SetActive(false);
         inventoryWeaponDetails[2].SetActive(false);
         inventoryWeaponDetails[3].SetActive(true);
+
+        if (player.weapons[3] == null)
+        {
+            inventoryWeaponDetails[3].transform.Find("Att1Dmg").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1Cooldown").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1Range").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1Knockback").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1LifeSteal").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1Critical").GetComponent<TMP_Text>().text = "";
+
+            inventoryWeaponDetails[3].transform.Find("Att1Discription").GetComponent<TMP_Text>().text = "";
+
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
         currentChosenWeapon = player.weapons[3];
         currentChosenItem = null;
 
@@ -292,10 +450,1713 @@ public class StoreManager : MonoBehaviour
 
     public void callitemDetails1()
     {
-       Debug.Log("called");
+        int num = 0;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
 
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
     }
 
+    public void callitemDetails2()
+    {
+        int num = 1;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails3()
+    {
+        int num = 2;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails4()
+    {
+        int num = 3;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails5()
+    {
+        int num = 4;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails6()
+    {
+        int num = 5;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails7()
+    {
+        int num = 6;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails8()
+    {
+        int num = 7;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails9()
+    {
+        int num = 8;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails10()
+    {
+        int num = 9;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails11()
+    {
+        int num = 10;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails12()
+    {
+        int num = 11;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails13()
+    {
+        int num = 12;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails14()
+    {
+        int num = 13;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
+
+    public void callitemDetails15()
+    {
+        int num = 14;
+        if (inventoryItemDetails[num].activeSelf)
+        {
+            inventoryItemDetails[num].SetActive(false);
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            currentChosenWeapon = null;
+            currentChosenItem = null;
+            return;
+        }
+
+        for (int i = 0; i < inventoryItemDetails.Length; i++)
+        {
+            if (i == num)
+            {
+                inventoryItemDetails[i].SetActive(true);
+            }
+            else inventoryItemDetails[i].SetActive(false);
+        }
+
+        if (player.items[num] == null)
+        {
+            inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>().text = "";
+            inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>().text = "";
+            sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
+            return;
+        }
+
+        currentChosenItem = player.items[num];
+        currentChosenWeapon = null;
+
+        string[] details = new string[6];
+        // Get item details and assign it
+        bool hpAssigned = false;
+        bool damageAssigned = false;
+        bool speedAssigned = false;
+        bool attackSpeedAssigned = false;
+        bool knockbackAssigned = false;
+        bool rangeAssigned = false;
+        bool critChanceAssigned = false;
+        bool critDamageAssigned = false;
+        bool lifeStealAssigned = false;
+        for (int i = 0; i < details.Length; i++)
+        {
+            if (currentChosenItem.hp != 0 && !hpAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.hp.ToString() + " max hp";
+                hpAssigned = true;
+            }
+            else if (currentChosenItem.damage != 0 && !damageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.damage.ToString() + " attack damage";
+                damageAssigned = true;
+            }
+            else if (currentChosenItem.speed != 0 && !speedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.speed.ToString() + " move speed";
+                speedAssigned = true;
+            }
+            else if (currentChosenItem.attackSpeed != 0 && !attackSpeedAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.attackSpeed.ToString() + " attack speed";
+                attackSpeedAssigned = true;
+            }
+            else if (currentChosenItem.knockback != 0 && !knockbackAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + " knockback";
+                knockbackAssigned = true;
+            }
+            else if (currentChosenItem.range != 0 && !rangeAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.range.ToString() + " range";
+                rangeAssigned = true;
+            }
+            else if (currentChosenItem.critChance != 0 && !critChanceAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critChance.ToString() + "% critical chance";
+                critChanceAssigned = true;
+            }
+            else if (currentChosenItem.critDamage != 0 && !critDamageAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.critDamage.ToString() + "% critical damage";
+                critDamageAssigned = true;
+            }
+            else if (currentChosenItem.lifeSteal != 0 && !lifeStealAssigned)
+            {
+                details[i] = "+ " + currentChosenItem.lifeSteal.ToString() + "% lifesteal";
+                lifeStealAssigned = true;
+            }
+        }
+        // Get item details and assign it to ItemDetails object
+        TMP_Text itemDetail1 = inventoryItemDetails[num].transform.Find("ItemDetail1").GetComponent<TMP_Text>();
+        itemDetail1.text = details[0];
+        TMP_Text itemDetail2 = inventoryItemDetails[num].transform.Find("ItemDetail2").GetComponent<TMP_Text>();
+        itemDetail2.text = details[1];
+        TMP_Text itemDetail3 = inventoryItemDetails[num].transform.Find("ItemDetail3").GetComponent<TMP_Text>();
+        itemDetail3.text = details[2];
+        TMP_Text itemDetail4 = inventoryItemDetails[num].transform.Find("ItemDetail4").GetComponent<TMP_Text>();
+        itemDetail4.text = details[3];
+        TMP_Text itemDetail5 = inventoryItemDetails[num].transform.Find("ItemDetail5").GetComponent<TMP_Text>();
+        itemDetail5.text = details[4];
+        TMP_Text itemDetail6 = inventoryItemDetails[num].transform.Find("ItemDetail6").GetComponent<TMP_Text>();
+        itemDetail6.text = details[5];
+
+        // Get weapon price and assign it to Price object
+        TMP_Text itemPrice = sellButton.transform.Find("Price").GetComponent<TMP_Text>();
+        itemPrice.text = "Sell    + " + Math.Ceiling(currentChosenItem.price / 2);
+    }
     // Load all items
     private void loadItems()
     {
@@ -386,12 +2247,22 @@ public class StoreManager : MonoBehaviour
                         itemCard1.GetComponent<Animator>().SetTrigger("clicked");
                         //player.items[i] = currentItem1;
                         Debug.Log("equipped " + currentItem1.name);
+                        player.maxHp += currentItem1.hp;
+                        player.moveSpeed += currentItem1.speed;
+                        player.playerAttack += currentItem1.damage;
+                        player.attackSpeed += currentItem1.attackSpeed;
+                        player.lifeSteal += currentItem1.lifeSteal;
+                        player.knockBack += currentItem1.knockback;
+                        player.range += currentItem1.range;
+                        player.critical += currentItem1.critChance;
+                        player.criticalDamage += currentItem1.critDamage;
                     }
                     break;
                 }
             }
         }
         loadPlayerStats();
+        initialSetupDetails();
     }
 
     private void equipObject2()
@@ -427,12 +2298,22 @@ public class StoreManager : MonoBehaviour
                         itemCard2.GetComponent<Animator>().SetTrigger("clicked");
                         //player.items[i] = currentItem2;
                         Debug.Log("equipped " + currentItem2.name);
+                        player.maxHp += currentItem2.hp;
+                        player.moveSpeed += currentItem2.speed;
+                        player.playerAttack += currentItem2.damage;
+                        player.attackSpeed += currentItem2.attackSpeed;
+                        player.lifeSteal += currentItem2.lifeSteal;
+                        player.knockBack += currentItem2.knockback;
+                        player.range += currentItem2.range;
+                        player.critical += currentItem2.critChance;
+                        player.criticalDamage += currentItem2.critDamage;
                     }
                     break;
                 }
             }
         }
         loadPlayerStats();
+        initialSetupDetails();
     }
 
     private void equipObject3()
@@ -468,12 +2349,22 @@ public class StoreManager : MonoBehaviour
                         itemCard3.GetComponent<Animator>().SetTrigger("clicked");
                         //player.items[i] = currentItem3;
                         Debug.Log("equipped " + currentItem3.name);
+                        player.maxHp += currentItem3.hp;
+                        player.moveSpeed += currentItem3.speed;
+                        player.playerAttack += currentItem3.damage;
+                        player.attackSpeed += currentItem3.attackSpeed;
+                        player.lifeSteal += currentItem3.lifeSteal;
+                        player.knockBack += currentItem3.knockback;
+                        player.range += currentItem3.range;
+                        player.critical += currentItem3.critChance;
+                        player.criticalDamage += currentItem3.critDamage;
                     }
                     break;
                 }
             }
         }
         loadPlayerStats();
+        initialSetupDetails();
     }
 
     public void AddedGameObject(GameObject card,int index)
@@ -639,7 +2530,7 @@ public class StoreManager : MonoBehaviour
                 }
                 else if (currentItem1.knockback != 0 && !knockbackAssigned)
                 {
-                    details[i] = "+ " + currentItem1.lifeSteal.ToString() + " knockback";
+                    details[i] = "+ " + currentItem1.knockback.ToString() + " knockback";
                     knockbackAssigned = true;
                 }
                 else if (currentItem1.range != 0 && !rangeAssigned)
@@ -807,7 +2698,7 @@ public class StoreManager : MonoBehaviour
                 }
                 else if (currentItem2.knockback != 0 && !knockbackAssigned)
                 {
-                    details[i] = "+ " + currentItem2.lifeSteal.ToString() + " knockback";
+                    details[i] = "+ " + currentItem2.knockback.ToString() + " knockback";
                     knockbackAssigned = true;
                 }
                 else if (currentItem2.range != 0 && !rangeAssigned)
@@ -975,7 +2866,7 @@ public class StoreManager : MonoBehaviour
                 }
                 else if (currentItem3.knockback != 0 && !knockbackAssigned)
                 {
-                    details[i] = "+ " + currentItem3.lifeSteal.ToString() + " knockback";
+                    details[i] = "+ " + currentItem3.knockback.ToString() + " knockback";
                     knockbackAssigned = true;
                 }
                 else if (currentItem3.range != 0 && !rangeAssigned)
@@ -1085,6 +2976,81 @@ public class StoreManager : MonoBehaviour
                 }
             }
             assignToCards();
+            selectProperty.RefreshReduceGold();
+            TMP_Text refreshPrice = refreshButton.transform.Find("Text (TMP)").GetComponent<TMP_Text>();
+            refreshPrice.text = "Refresh   - " + Math.Ceiling(selectProperty.refreshCost).ToString();
+        }
+        loadPlayerStats();
+    }
+
+    public void refreshCardsNoCost()
+    {
+        if (player.gold >= selectProperty.refreshCost)
+        {
+            Debug.Log("Refresh Cards");
+            randomCardType();
+            for (int i = 0; i < cardType.Length; i++)
+            {
+                if (cardType[i] == 0)
+                {
+                    // item
+                    // random item
+                    int randomItem = UnityEngine.Random.Range(0, items.Count);
+                    // set item card
+                    if (i == 0)
+                    {
+                        itemCard1.SetActive(true);
+                        weaponCard1.SetActive(false);
+                        currentItem1 = items[randomItem];
+                        currentWeapon1 = null;
+                    }
+                    else if (i == 1)
+                    {
+                        itemCard2.SetActive(true);
+                        weaponCard2.SetActive(false);
+                        currentItem2 = items[randomItem];
+                        currentWeapon2 = null;
+                    }
+                    else
+                    {
+                        itemCard3.SetActive(true);
+                        weaponCard3.SetActive(false);
+                        currentItem3 = items[randomItem];
+                        currentWeapon3 = null;
+                    }
+                }
+                else
+                {
+                    // weapon
+                    // random weapon
+                    int randomWeapon = UnityEngine.Random.Range(0, weapons.Count);
+                    // set weapon card
+                    if (i == 0)
+                    {
+                        weaponCard1.SetActive(true);
+                        itemCard1.SetActive(false);
+                        currentWeapon1 = weapons[randomWeapon];
+                        currentItem1 = null;
+                    }
+                    else if (i == 1)
+                    {
+                        weaponCard2.SetActive(true);
+                        itemCard2.SetActive(false);
+                        currentWeapon2 = weapons[randomWeapon];
+                        currentItem2 = null;
+                    }
+                    else
+                    {
+                        weaponCard3.SetActive(true);
+                        itemCard3.SetActive(false);
+                        currentWeapon3 = weapons[randomWeapon];
+                        currentItem3 = null;
+                    }
+                }
+            }
+            assignToCards();
+            TMP_Text refreshPrice = refreshButton.transform.Find("Text (TMP)").GetComponent<TMP_Text>();
+            refreshPrice.text = "Refresh   - " + Math.Ceiling(selectProperty.refreshCost).ToString();
         }
         loadPlayerStats();
     }
@@ -1093,7 +3059,7 @@ public class StoreManager : MonoBehaviour
     public void loadPlayerStats()
     {
         // Assign gold left
-        goldLeft.text = "Gold left: " + player.gold.ToString();
+        goldLeft.text = "Gold left: " + Math.Floor(player.gold).ToString();
 
         // Assign items
         for (int i = 0; i < player.items.Length; i++)

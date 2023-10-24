@@ -326,5 +326,9 @@ public class SelectProperty : MonoBehaviour
         }
     }
 
+    public void resetRefreshCost(int currentRound)
+    {
+        refreshCost = 2f * (currentRound);
+    }
 
 }
