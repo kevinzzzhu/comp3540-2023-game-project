@@ -6,6 +6,7 @@ public class ProjectileLogic : MonoBehaviour
 {
     public WeaponController weaponController = null;
     public Weapon firedByWeapon;
+    public GameManager gameManager;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Enemy")) 
@@ -18,6 +19,9 @@ public class ProjectileLogic : MonoBehaviour
                 {
                     float damage = firedByWeapon.CalculateDamage(weaponController.player.playerAttack, weaponController.player.critical, weaponController.player.criticalDamage);
                     enemy.TakeDamage(damage);
+
+                    gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+                    gameManager.GenerateDamageTxt(damage, this.transform.position);
 
                     if (firedByWeapon.lifeSteal > 0)
                     {

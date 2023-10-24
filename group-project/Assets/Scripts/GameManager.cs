@@ -44,6 +44,10 @@ public class GameManager : MonoBehaviour
     public GameObject propertyTutorial;
     public GameObject shopTutorial;
 
+    // Get damageTxt
+    public TextMeshProUGUI damageTxt;
+    public Transform canvas;
+
 
     // Start is called before the first frame update
     void Awake()
@@ -194,5 +198,21 @@ public class GameManager : MonoBehaviour
 
         }
     }
+
+
+    public void GenerateDamageTxt(float damage, Vector2 position)
+    {
+        // Change world position to canvas position
+        Vector2 pos = Camera.main.WorldToScreenPoint(position);
+
+        // Generate damage text
+        TextMeshProUGUI damageT = Instantiate(damageTxt, pos, transform.rotation);
+        damageT.text = "-" + damage;
+        damageT.transform.SetParent(canvas);
+
+        // Destroy after 0.5s
+        Destroy(damageT.gameObject, 0.5f);
+    }
+
 
 }
