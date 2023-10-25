@@ -58,19 +58,19 @@ public class SwitchScenes : MonoBehaviour
     public void Easy()
     {
         // Set difficulty and start game
-        PlayerPrefs.SetInt("difficulty", 0);
+        PlayerPrefs.SetInt("difficulty", 1);
         SceneManager.LoadScene(sceneName: "GameScene");
     }
 
     public void Medium()
     {
-        PlayerPrefs.SetInt("difficulty", 0);
+        PlayerPrefs.SetInt("difficulty", 2);
         SceneManager.LoadScene(sceneName: "GameScene");
     }
 
     public void Hard()
     {
-        PlayerPrefs.SetInt("difficulty", 0);
+        PlayerPrefs.SetInt("difficulty", 3);
         SceneManager.LoadScene(sceneName: "GameScene");
     }
 

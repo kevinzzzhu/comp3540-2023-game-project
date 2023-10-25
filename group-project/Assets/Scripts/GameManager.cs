@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
 
     public void InitGame()
     {
-        floorManager.SetupScene(difficulty);
+        floorManager.SetupScene(0);
 
         player = GameObject.Find("Player").GetComponent<PlayerController>();
 
@@ -178,19 +178,40 @@ public class GameManager : MonoBehaviour
         if (currentRound%5 == 1)
         {
             player.hp = player.maxHp;
-            spawnManager.spawnInterval *= 0.9f;
             enemy1Attr.enemySpeed = enemy1Attr.enemySpeed * 1.2f;
             enemy2Attr.enemySpeed = enemy2Attr.enemySpeed * 1.2f;
 
-            bossAttr.enemyHp = Mathf.Round((bossAttr.enemyHp * 1.5f) / 10) * 10;
-            bossAttr.enemyAttack = Mathf.Round(bossAttr.enemyAttack * 1.2f);
+            if (difficulty == 1)
+            {
+                bossAttr.enemyHp = Mathf.Round((bossAttr.enemyHp * 1.5f) / 10) * 10;
+                bossAttr.enemyAttack = Mathf.Round(bossAttr.enemyAttack * 1.2f);
+            }
+            else
+            {
+                bossAttr.enemyHp = Mathf.Round((bossAttr.enemyHp * 2) / 10) * 10;
+                bossAttr.enemyAttack = Mathf.Round(bossAttr.enemyAttack * 1.5f);
+            }
+
         }
 
-        enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.2f);
-        enemy1Attr.enemyAttack = Mathf.Round(enemy1Attr.enemyAttack * 1.2f);
+        if (difficulty == 1)
+        {
+            spawnManager.spawnInterval -= 0.2f;
+            enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.2f);
+            enemy1Attr.enemyAttack = Mathf.Round(enemy1Attr.enemyAttack * 1.2f);
 
-        enemy2Attr.enemyHp = Mathf.Round(enemy2Attr.enemyHp * 1.2f);
-        enemy2Attr.enemyAttack = Mathf.Round(enemy2Attr.enemyAttack * 1.2f);
+            enemy2Attr.enemyHp = Mathf.Round(enemy2Attr.enemyHp * 1.2f);
+            enemy2Attr.enemyAttack = Mathf.Round(enemy2Attr.enemyAttack * 1.2f);
+        }
+        else
+        {
+            spawnManager.spawnInterval -= 0.2f;
+            enemy1Attr.enemyHp = Mathf.Round(enemy1Attr.enemyHp * 1.5f);
+            enemy1Attr.enemyAttack = Mathf.Round(enemy1Attr.enemyAttack * 1.5f);
+
+            enemy2Attr.enemyHp = Mathf.Round(enemy2Attr.enemyHp * 1.5f);
+            enemy2Attr.enemyAttack = Mathf.Round(enemy2Attr.enemyAttack * 1.5f);
+        }
         
     }
 
@@ -207,13 +228,15 @@ public class GameManager : MonoBehaviour
             enemy1Attr.enemyAttack = 5;
             enemy1Attr.enemySpeed = 2;
 
-            enemy2Attr.enemyHp = 1000;
+            enemy2Attr.enemyHp = 10;
             enemy2Attr.enemyAttack = 5;
             enemy2Attr.enemySpeed = 2;
 
             bossAttr.enemyHp = 50;
-            bossAttr.enemyAttack = 10;
+            bossAttr.enemyAttack = 5;
             bossAttr.enemySpeed = 0.2f;
+
+            spawnManager.spawnInterval = 4;
 
         }
     }

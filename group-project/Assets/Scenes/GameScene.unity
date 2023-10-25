@@ -32573,11 +32573,11 @@ MonoBehaviour:
   - {fileID: 812738479037526217, guid: 1033902fd7b5847f6b00470f90512f90, type: 3}
   - {fileID: 2153438316475742725, guid: 073150bb046db45f4bee64c88bf3ad75, type: 3}
   bossPrefab: {fileID: 2153438316475742725, guid: 45a2e21a30441844a90cd9aaf8ca15b7, type: 3}
-  spawnInterval: 2
-  gameDuration: 2
+  spawnInterval: 4
+  gameDuration: 20
   timerText: {fileID: 1869236138}
   endGameText: {fileID: 1613840562}
-  isSpawning: 0
+  isSpawning: 1
 --- !u!4 &1885047720
 Transform:
   m_ObjectHideFlags: 0
@@ -36642,7 +36642,7 @@ PrefabInstance:
       objectReference: {fileID: 832511159}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: gold
-      value: 1000
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: hpText
@@ -36660,6 +36660,18 @@ PrefabInstance:
       propertyPath: levelText
       value: 
       objectReference: {fileID: 293684403}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: lifeSteal
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: moveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: attackSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: weapons.Array.size
       value: 4

@@ -36,7 +36,7 @@ public class SpawnManager : MonoBehaviour
     {
         // Generate boss every 5 rounds
         
-        if (gameManager.currentRound % 5 == 1)
+        if (gameManager.currentRound % 5 == 0)
         {
             Instantiate(bossPrefab, GenerateRandomPosition(), Quaternion.identity);
         }

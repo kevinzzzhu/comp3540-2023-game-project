@@ -148,7 +148,7 @@ public class PlayerController : MonoBehaviour
         // Increase gold when hit
         if (collision.CompareTag("Gold"))
         {
-            gold += 50;
+            gold += 5;
             goldDiff += 5;
             Destroy(collision.gameObject);
         }
