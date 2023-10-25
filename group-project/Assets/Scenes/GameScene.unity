@@ -15591,7 +15591,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: cbe81710aeb4be743a3f8887b3cffab4, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -15972,7 +15972,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 00bf0fdace6bd624c9cde15d91851e12, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -19287,7 +19287,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 5fcf28bfa14929a4c94e13ff8d47c067, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -19394,7 +19394,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: b378e561d7804bf449a703536effc03f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -22001,7 +22001,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: d3560e2a274978947a1318dd5121979c, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -22230,7 +22230,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: a269d5360a809924aa8486e4620426d5, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 

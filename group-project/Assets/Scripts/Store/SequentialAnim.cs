@@ -23,6 +23,18 @@ public class SequentialAnim : StateMachineBehaviour
         Debug.Log("taken");
         animator.SetBool("leave", true);
 
+        if (animator.GetBool("leave") == true)
+        {
+            storeManager = GameObject.Find("GameManager").GetComponent<StoreManager>();
+            storeManager.AddedGameObject(animator.gameObject, storeManager.index_for_use);
+            storeManager.index_for_use = 0;
+            storeManager.loadPlayerStats();
+
+            animator.SetBool("inactivate", true);
+
+            //animator.gameObject.SetActive(false);
+        }
+
         //animator.gameObject.SetActive(false);
     }
 
