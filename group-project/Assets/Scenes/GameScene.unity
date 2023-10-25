@@ -36549,24 +36549,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1344390604, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: currentWeapons.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1344390604, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: currentWeapons.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: fc73b38e06b22b34eb9e7f0fdea9e9de, type: 2}
+      objectReference: {fileID: 11400000, guid: 4e7a1b7334fa8314a87497d660f4e116, type: 2}
     - target: {fileID: 1344390604, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: currentWeapons.Array.data[1]
       value: 
-      objectReference: {fileID: 11400000, guid: c54a04ec1ac5ccc459533bf26ba3655a, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 1344390604, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: currentWeapons.Array.data[2]
       value: 
-      objectReference: {fileID: 11400000, guid: c54a04ec1ac5ccc459533bf26ba3655a, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 1344390604, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: currentWeapons.Array.data[3]
       value: 
-      objectReference: {fileID: 11400000, guid: c54a04ec1ac5ccc459533bf26ba3655a, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 1612100812836253525, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -36643,5 +36643,9 @@ PrefabInstance:
       propertyPath: weapons.Array.size
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 4120498827969272164, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
+      propertyPath: weapons.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 4e7a1b7334fa8314a87497d660f4e116, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79ab51206c653416a9bf2d941c40b22e, type: 3}
