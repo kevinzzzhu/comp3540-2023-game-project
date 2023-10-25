@@ -2206,6 +2206,7 @@ public class StoreManager : MonoBehaviour
         gameManager.UpdateEnemy();
         gameManager.InitGame();
         weaponController.StartFiring();
+        weaponController.UpdateSprite();
     }
 
     private void equipObject1()
@@ -2221,7 +2222,7 @@ public class StoreManager : MonoBehaviour
                     {
                         index_for_use = i;
                         weaponCard1.GetComponent<Animator>().SetTrigger("clicked");
-                        //player.weapons[i] = currentWeapon1;
+                        // player.weapons[i] = currentWeapon1;
                         Debug.Log("equipped " + currentWeapon1.name);
                     }
                     break;
@@ -2369,17 +2370,21 @@ public class StoreManager : MonoBehaviour
 
     public void AddedGameObject(GameObject card,int index)
     {
+        Debug.Log(weaponController.currentWeapons.Length);
         if (card.name.Contains("Weapon") && card.name.Contains("1"))
         {
             player.weapons[index] = currentWeapon1;
+            weaponController.currentWeapons[index] = currentWeapon1;
         }
         else if (card.name.Contains("Weapon") && card.name.Contains("2"))
         {
             player.weapons[index] = currentWeapon2;
+            weaponController.currentWeapons[index] = currentWeapon2;
         }
         else if (card.name.Contains("Weapon") && card.name.Contains("3"))
         {
             player.weapons[index] = currentWeapon3;
+            weaponController.currentWeapons[index] = currentWeapon3;
         }
         else if (card.name.Contains("Item") && card.name.Contains("1"))
         {

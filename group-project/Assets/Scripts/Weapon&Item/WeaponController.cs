@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WeaponController : MonoBehaviour {
 
-    public Weapon[] currentWeapons;
+    public Weapon[] currentWeapons = new Weapon[4];
     public GameObject playerProjectile;  
     private bool isFiring = false;
 
@@ -18,7 +18,6 @@ public class WeaponController : MonoBehaviour {
     {
         player = GameObject.Find("Player").GetComponent<PlayerController>();
         playerTransform = GameObject.Find("Player").transform;
-
 
         for (int i = 0; i < currentWeapons.Length; i++)
         {
@@ -123,6 +122,17 @@ public class WeaponController : MonoBehaviour {
         {
             StopCoroutine(AutoFire());
             isFiring = false;
+        }
+    }
+
+    public void UpdateSprite(){
+        for (int i = 0; i < currentWeapons.Length; i++)
+        {
+            // Debug.Log("test");
+            Transform weaponTransform = playerTransform.Find("Weapons/weapon" + (i + 1));
+            weaponTransform.GetComponent<SpriteRenderer>().sprite = currentWeapons[i].weaponSprite;
+
+            // Debug.Log("weapon" + currentWeapons[i].weaponName);
         }
     }
 }
