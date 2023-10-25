@@ -121,6 +121,16 @@ public class StoreManager : MonoBehaviour
             {
                 if (player.items[i] == currentChosenItem)
                 {
+                    // If object is item, remove item from player's inventory and minus stats
+                    player.hp -= currentChosenItem.hp;
+                    player.playerAttack -= currentChosenItem.damage;
+                    player.moveSpeed -= currentChosenItem.speed;
+                    player.attackSpeed -= currentChosenItem.attackSpeed;
+                    player.knockBack -= currentChosenItem.knockback;
+                    player.range -= currentChosenItem.range;
+                    player.critical -= currentChosenItem.critChance;
+                    player.criticalDamage -= currentChosenItem.critDamage;
+                    player.lifeSteal -= currentChosenItem.lifeSteal;
                     player.items[i] = null;
                     break;
                 }
