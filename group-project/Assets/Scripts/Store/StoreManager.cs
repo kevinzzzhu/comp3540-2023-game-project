@@ -64,6 +64,8 @@ public class StoreManager : MonoBehaviour
     // Items and weaponsin the inventory
     public GameObject[] inventoryItems;
     public GameObject[] inventoryWeapons;
+    public GameObject[] inventoryItemsBgd;
+    public GameObject[] inventoryWeaponsBgd;
     public GameObject[] inventoryWeaponDetails;
     public GameObject[] inventoryItemDetails;
 
@@ -172,13 +174,24 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryWeaponsBgd[0].GetComponent<Image>().color = Color.white;
             return;
         }
 
-        inventoryWeaponDetails[0].SetActive(true);
-        inventoryWeaponDetails[1].SetActive(false);
-        inventoryWeaponDetails[2].SetActive(false);
-        inventoryWeaponDetails[3].SetActive(false);
+        for (int i = 0; i < inventoryWeaponDetails.Length; i++)
+        {
+            if (i == 0)
+            {
+                inventoryWeaponDetails[i].SetActive(true);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.red;
+            }
+            else
+            {
+                inventoryWeaponDetails[i].SetActive(false);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.white;
+            }
+        }
+
 
         if (player.weapons[0] == null) {
             inventoryWeaponDetails[0].transform.Find("Att1Dmg").GetComponent<TMP_Text>().text = "";
@@ -245,13 +258,23 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryWeaponsBgd[1].GetComponent<Image>().color = Color.white;
             return;
         }
 
-        inventoryWeaponDetails[0].SetActive(false);
-        inventoryWeaponDetails[1].SetActive(true);
-        inventoryWeaponDetails[2].SetActive(false);
-        inventoryWeaponDetails[3].SetActive(false);
+        for (int i = 0; i < inventoryWeaponDetails.Length; i++)
+        {
+            if (i == 1)
+            {
+                inventoryWeaponDetails[i].SetActive(true);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.red;
+            }
+            else
+            {
+                inventoryWeaponDetails[i].SetActive(false);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.white;
+            }
+        }
 
         if (player.weapons[1] == null)
         {
@@ -319,12 +342,22 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryWeaponsBgd[2].GetComponent<Image>().color = Color.white;
             return;
         }
-        inventoryWeaponDetails[0].SetActive(false);
-        inventoryWeaponDetails[1].SetActive(false);
-        inventoryWeaponDetails[2].SetActive(true);
-        inventoryWeaponDetails[3].SetActive(false);
+        for (int i = 0; i < inventoryWeaponDetails.Length; i++)
+        {
+            if (i == 2)
+            {
+                inventoryWeaponDetails[i].SetActive(true);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.red;
+            }
+            else
+            {
+                inventoryWeaponDetails[i].SetActive(false);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.white;
+            }
+        }
 
         if (player.weapons[2] == null)
         {
@@ -392,13 +425,23 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryWeaponsBgd[3].GetComponent<Image>().color = Color.white;
             return;
         }
 
-        inventoryWeaponDetails[0].SetActive(false);
-        inventoryWeaponDetails[1].SetActive(false);
-        inventoryWeaponDetails[2].SetActive(false);
-        inventoryWeaponDetails[3].SetActive(true);
+        for (int i = 0; i < inventoryWeaponDetails.Length; i++)
+        {
+            if (i == 3)
+            {
+                inventoryWeaponDetails[i].SetActive(true);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.red;
+            }
+            else
+            {
+                inventoryWeaponDetails[i].SetActive(false);
+                inventoryWeaponsBgd[i].GetComponent<Image>().color = Color.white;
+            }
+        }
 
         if (player.weapons[3] == null)
         {
@@ -467,6 +510,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -475,8 +519,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -581,6 +630,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -589,8 +639,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -695,6 +750,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -703,8 +759,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -809,6 +870,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -817,8 +879,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -923,6 +990,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -931,8 +999,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1037,6 +1110,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1045,8 +1119,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1151,6 +1230,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1159,8 +1239,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1265,6 +1350,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1273,8 +1359,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1379,6 +1470,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1387,8 +1479,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1493,6 +1590,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1501,8 +1599,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1607,6 +1710,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1615,8 +1719,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1721,6 +1830,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1729,8 +1839,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1835,6 +1950,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1843,8 +1959,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -1949,6 +2070,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -1957,8 +2079,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
@@ -2063,6 +2190,7 @@ public class StoreManager : MonoBehaviour
             sellButton.transform.Find("Price").GetComponent<TMP_Text>().text = "Sell";
             currentChosenWeapon = null;
             currentChosenItem = null;
+            inventoryItemsBgd[num].GetComponent<Image>().color = Color.white;
             return;
         }
 
@@ -2071,8 +2199,13 @@ public class StoreManager : MonoBehaviour
             if (i == num)
             {
                 inventoryItemDetails[i].SetActive(true);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.red;
             }
-            else inventoryItemDetails[i].SetActive(false);
+            else
+            {
+                inventoryItemDetails[i].SetActive(false);
+                inventoryItemsBgd[i].GetComponent<Image>().color = Color.white;
+            }
         }
 
         if (player.items[num] == null)
