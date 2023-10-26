@@ -119,6 +119,7 @@ public class StoreManager : MonoBehaviour
         if (currentChosenItem != null)
         {
             player.gold += (int)Math.Ceiling(currentChosenItem.price / 2);
+            goldAdditionAnime(currentChosenItem.price / 2);
 
             for (int i = 0; i < player.items.Length; i++)
             {
@@ -149,6 +150,7 @@ public class StoreManager : MonoBehaviour
         else if (currentChosenWeapon != null)
         {
             player.gold += (int)Math.Ceiling(currentChosenWeapon.price / 2);
+            goldAdditionAnime(currentChosenWeapon.price / 2);
 
             for (int i = 0; i < player.weapons.Length; i++)
             {
@@ -2365,6 +2367,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentWeapon1.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentWeapon1.price);
                         weaponCard1.GetComponent<Animator>().SetTrigger("clicked");
                         //Debug.Log(currentWeapon1.GetNonZeroFields().Length);
 
@@ -2396,6 +2399,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem1.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentItem1.price);
                         notifyAllAnimators(currentItem1.GetNonZeroFields());
                         allAnimatorsTrigger(currentItem1.GetNonZeroFields());
                         itemCard1.GetComponent<Animator>().SetTrigger("clicked");
@@ -2438,6 +2442,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentWeapon2.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentWeapon2.price);
                         weaponCard2.GetComponent<Animator>().SetTrigger("clicked");
                         //player.weapons[i] = currentWeapon2;
                         Debug.Log("equipped " + currentWeapon2.name);
@@ -2456,6 +2461,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem2.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentItem2.price);
                         notifyAllAnimators(currentItem2.GetNonZeroFields());
                         allAnimatorsTrigger(currentItem2.GetNonZeroFields());
                         itemCard2.GetComponent<Animator>().SetTrigger("clicked");
@@ -2491,6 +2497,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentWeapon3.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentWeapon3.price);
                         weaponCard3.GetComponent<Animator>().SetTrigger("clicked");
                         //player.weapons[i] = currentWeapon3;
                         Debug.Log("equipped " + currentWeapon3.name);
@@ -2509,6 +2516,7 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem3.price))
                     {
                         index_for_use = i;
+                        goldReductionAnime(currentItem3.price);
                         notifyAllAnimators(currentItem3.GetNonZeroFields());
                         allAnimatorsTrigger(currentItem3.GetNonZeroFields());
                         itemCard3.GetComponent<Animator>().SetTrigger("clicked");
@@ -3145,6 +3153,9 @@ public class StoreManager : MonoBehaviour
                 }
             }
             assignToCards();
+
+            goldRefreshReductionAnime();
+
             selectProperty.RefreshReduceGold();
             TMP_Text refreshPrice = refreshButton.transform.Find("Text (TMP)").GetComponent<TMP_Text>();
             refreshPrice.text = "Refresh   - " + Math.Ceiling(selectProperty.refreshCost).ToString();
@@ -3334,5 +3345,32 @@ public class StoreManager : MonoBehaviour
             GameObject up = GameObject.Find(findUpName(item.Key));
             up.GetComponent<Animator>().SetTrigger("clicked");
         }
+    }
+
+    public void goldRefreshReductionAnime()
+    {
+        GameObject goldUp = GameObject.Find("Gold up");
+        goldUp.GetComponent<TextMeshProUGUI>().color = new Color(1.0f, 0.0f, 0.0f, 0.0f);
+        goldUp.GetComponent<TextMeshProUGUI>().text = "- " + selectProperty.refreshCost;
+        goldUp.GetComponent<Animator>().SetTrigger("clicked");
+
+    }
+
+    public void goldReductionAnime(float price)
+    {
+        GameObject goldUp = GameObject.Find("Gold up");
+        goldUp.GetComponent<TextMeshProUGUI>().color = new Color(1.0f, 0.0f, 0.0f, 0.0f);
+        goldUp.GetComponent<TextMeshProUGUI>().text = "- " + price;
+        goldUp.GetComponent<Animator>().SetTrigger("clicked");
+
+    }
+
+    public void goldAdditionAnime(float price)
+    {
+        GameObject goldUp = GameObject.Find("Gold up");
+        goldUp.GetComponent<TextMeshProUGUI>().color = new Color(0.0f, 1.0f, 0.0f, 0.0f);
+        goldUp.GetComponent<TextMeshProUGUI>().text = "+ " + price;
+        goldUp.GetComponent<Animator>().SetTrigger("clicked");
+
     }
 }

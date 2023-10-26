@@ -37,9 +37,10 @@ public class SelectPropertyButton : MonoBehaviour
 
         if (button.CompareTag("RefreshBtt"))
         {
-            selectProperty.RefreshReduceGold();
-
             Debug.Log(attribute_1);
+
+            goldRefreshReductionAnime();
+            selectProperty.RefreshReduceGold();
 
             Animator animator_1 = attribute_1.GetComponent<Animator>();
             Animator animator_2 = attribute_2.GetComponent<Animator>();
@@ -118,5 +119,14 @@ public class SelectPropertyButton : MonoBehaviour
         {
             animator.gameObject.GetComponent<TextMeshProUGUI>().text += "%";
         }
+    }
+
+    public void goldRefreshReductionAnime()
+    {
+        GameObject goldUp = GameObject.Find("Gold up");
+        goldUp.GetComponent<TextMeshProUGUI>().color = new Color(1.0f, 0.0f, 0.0f, 0.0f);
+        goldUp.GetComponent<TextMeshProUGUI>().text = "- " + selectProperty.refreshCost;
+        goldUp.GetComponent<Animator>().SetTrigger("clicked");
+
     }
 }
