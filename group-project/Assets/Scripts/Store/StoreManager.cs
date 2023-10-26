@@ -5,6 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using UnityEditor.ShaderKeywordFilter;
 
 public class StoreManager : MonoBehaviour
 {
@@ -2365,6 +2366,13 @@ public class StoreManager : MonoBehaviour
                     {
                         index_for_use = i;
                         weaponCard1.GetComponent<Animator>().SetTrigger("clicked");
+                        //Debug.Log(currentWeapon1.GetNonZeroFields().Length);
+
+                        //foreach (var something in currentWeapon1.GetNonZeroFields())
+                        //{
+                        //    Debug.Log(something);
+                        //}
+
                         // player.weapons[i] = currentWeapon1;
                         Debug.Log("equipped " + currentWeapon1.name);
                     }
@@ -2388,7 +2396,16 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem1.price))
                     {
                         index_for_use = i;
+                        notifyAllAnimators(currentItem1.GetNonZeroFields());
+                        allAnimatorsTrigger(currentItem1.GetNonZeroFields());
                         itemCard1.GetComponent<Animator>().SetTrigger("clicked");
+                        //Debug.Log(currentItem1.GetNonZeroFields().Length);
+
+                        //foreach (var something in currentItem1.GetNonZeroFields())
+                        //{
+                        //    Debug.Log(something);
+                        //}
+
                         //player.items[i] = currentItem1;
                         Debug.Log("equipped " + currentItem1.name);
                         player.maxHp += currentItem1.hp;
@@ -2439,6 +2456,8 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem2.price))
                     {
                         index_for_use = i;
+                        notifyAllAnimators(currentItem2.GetNonZeroFields());
+                        allAnimatorsTrigger(currentItem2.GetNonZeroFields());
                         itemCard2.GetComponent<Animator>().SetTrigger("clicked");
                         //player.items[i] = currentItem2;
                         Debug.Log("equipped " + currentItem2.name);
@@ -2490,6 +2509,8 @@ public class StoreManager : MonoBehaviour
                     if (consumeGold(currentItem3.price))
                     {
                         index_for_use = i;
+                        notifyAllAnimators(currentItem3.GetNonZeroFields());
+                        allAnimatorsTrigger(currentItem3.GetNonZeroFields());
                         itemCard3.GetComponent<Animator>().SetTrigger("clicked");
                         //player.items[i] = currentItem3;
                         Debug.Log("equipped " + currentItem3.name);
@@ -3241,6 +3262,77 @@ public class StoreManager : MonoBehaviour
                     inventoryWeapons[i].SetActive(false);
                 }
             }
+        }
+    }
+
+    // get corresponding game object name according to fields to handle
+    public String findUpName(String fieldName)
+    {
+        if (fieldName == "hp")
+        {
+            return "Max Hp up";
+        }
+        else if (fieldName == "damage")
+        {
+            return "Attack Damage up";
+        }
+        else if(fieldName == "speed")
+        {
+            return "Move Speed up";
+        }
+        else if (fieldName == "attackSpeed")
+        {
+            return "Attack Speed up";
+        }
+        else if (fieldName == "knockback")
+        {
+            return "Knock Back up";
+        }
+        else if (fieldName == "range")
+        {
+            return "Range up";
+        }
+        else if (fieldName == "critChance")
+        {
+            return "Critical up";
+        }
+        else if (fieldName == "critDamage")
+        {
+            return "Critical Damage up";
+        }
+        else {
+            return "Life Steal up";
+        }
+    }
+
+    public void notifyAllAnimators(Dictionary<String, float> keyValuePairs)
+    {
+        foreach (var item in keyValuePairs)
+        {
+            GameObject up = GameObject.Find(findUpName(item.Key));
+            notifyAnimeController(up.GetComponent<Animator>(), item.Value);
+        }
+    }
+
+    public void notifyAnimeController(Animator animator, float value)
+    {
+        if (value < 0)
+        {
+            animator.gameObject.GetComponent<TextMeshProUGUI>().color = new Color(1.0f, 0.0f, 0.0f, 0.0f);
+            animator.gameObject.GetComponent<TextMeshProUGUI>().text = "- " + System.Math.Abs(value);
+        } else
+        {
+            animator.gameObject.GetComponent<TextMeshProUGUI>().color = new Color(0.0f, 1.0f, 0.0f, 0.0f);
+            animator.gameObject.GetComponent<TextMeshProUGUI>().text = "+ " + System.Math.Abs(value);
+        }
+    }
+
+    public void allAnimatorsTrigger(Dictionary<String, float> keyValuePairs)
+    {
+        foreach (var item in keyValuePairs)
+        {
+            GameObject up = GameObject.Find(findUpName(item.Key));
+            up.GetComponent<Animator>().SetTrigger("clicked");
         }
     }
 }

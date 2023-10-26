@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Weapon", menuName = "Weapon", order = 0)]
@@ -40,5 +41,27 @@ public class Weapon : ScriptableObject {
 
         return damage + playerDamage;
 
+    }
+
+    public Dictionary<string, float> GetNonZeroFields()
+    {
+        FieldInfo[] fields = this.GetType().GetFields();
+
+        // Create a dictionary to store the field names and their corresponding non-zero values
+        var nonZeroFields = new Dictionary<string, float>();
+
+        foreach (FieldInfo field in fields)
+        {
+            if (field.FieldType == typeof(float) && field.Name != "price")
+            {
+                float value = (float)field.GetValue(this);
+                if (System.Math.Abs(value) > float.Epsilon)
+                {
+                    nonZeroFields[field.Name] = value;
+                }
+            }
+        }
+
+        return nonZeroFields;
     }
 }
