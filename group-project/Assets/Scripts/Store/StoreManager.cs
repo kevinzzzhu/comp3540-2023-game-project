@@ -136,6 +136,10 @@ public class StoreManager : MonoBehaviour
                     player.criticalDamage -= currentChosenItem.critDamage;
                     player.lifeSteal -= currentChosenItem.lifeSteal;
                     player.items[i] = null;
+
+                    notifyAllAnimators2(currentChosenItem.GetNonZeroFields());
+                    allAnimatorsTrigger(currentChosenItem.GetNonZeroFields());
+
                     break;
                 }
             }
@@ -3325,6 +3329,15 @@ public class StoreManager : MonoBehaviour
         }
     }
 
+    public void notifyAllAnimators2(Dictionary<String, float> keyValuePairs)
+    {
+        foreach (var item in keyValuePairs)
+        {
+            GameObject up = GameObject.Find(findUpName(item.Key));
+            notifyAnimeController2(up.GetComponent<Animator>(), item.Value);
+        }
+    }
+
     public void notifyAnimeController(Animator animator, float value)
     {
         if (value < 0)
@@ -3335,6 +3348,20 @@ public class StoreManager : MonoBehaviour
         {
             animator.gameObject.GetComponent<TextMeshProUGUI>().color = new Color(0.0f, 1.0f, 0.0f, 0.0f);
             animator.gameObject.GetComponent<TextMeshProUGUI>().text = "+ " + System.Math.Abs(value);
+        }
+    }
+
+    public void notifyAnimeController2(Animator animator, float value)
+    {
+        if (value < 0)
+        {
+            animator.gameObject.GetComponent<TextMeshProUGUI>().color = new Color(0.0f, 1.0f, 0.0f, 0.0f);
+            animator.gameObject.GetComponent<TextMeshProUGUI>().text = "+ " + System.Math.Abs(value);
+        }
+        else
+        {
+            animator.gameObject.GetComponent<TextMeshProUGUI>().color = new Color(1.0f, 0.0f, 0.0f, 0.0f);
+            animator.gameObject.GetComponent<TextMeshProUGUI>().text = "- " + System.Math.Abs(value);
         }
     }
 
