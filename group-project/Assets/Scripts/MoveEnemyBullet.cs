@@ -36,6 +36,7 @@ public class MoveEnemyBullet : MonoBehaviour
         // Once hit, destroy bullets and reduce player's hp
         if (collision.CompareTag("Player"))
         {
+            GameObject.Find("BulletHit").GetComponent<AudioSource>().Play();
             Destroy(gameObject);
             playerVar.hp -= (int) Math.Round(enemyBulletAttack);
         }

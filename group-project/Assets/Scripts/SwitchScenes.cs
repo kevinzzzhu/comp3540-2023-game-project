@@ -26,6 +26,7 @@ public class SwitchScenes : MonoBehaviour
     public void RestartGame()
     {
         // Restart game
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         SceneManager.LoadScene(sceneName: "StartScene");
     }
 
@@ -33,6 +34,8 @@ public class SwitchScenes : MonoBehaviour
     {
         // Inactivate start button
         // Activate tutorial buttons
+
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         initialScreen.SetActive(false);
         tutorialScreen.SetActive(true);
     }
@@ -43,6 +46,7 @@ public class SwitchScenes : MonoBehaviour
         // Inactivate tutorial button
         // Activate difficulty button
         // Set tutorial attribute
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         PlayerPrefs.SetInt("tutorial", 1);
         tutorialScreen.SetActive(false);
         difficultyScreen.SetActive(true);
@@ -50,6 +54,7 @@ public class SwitchScenes : MonoBehaviour
 
     public void SetTutorialFalse()
     {
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         PlayerPrefs.SetInt("tutorial", 0);
         tutorialScreen.SetActive(false);
         difficultyScreen.SetActive(true);
@@ -58,6 +63,7 @@ public class SwitchScenes : MonoBehaviour
     public void Easy()
     {
         // Set difficulty and start game
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         PlayerPrefs.SetInt("difficulty", 1);
         SceneManager.LoadScene(sceneName: "GameScene");
     }
@@ -65,12 +71,14 @@ public class SwitchScenes : MonoBehaviour
     public void Medium()
     {
         PlayerPrefs.SetInt("difficulty", 2);
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         SceneManager.LoadScene(sceneName: "GameScene");
     }
 
     public void Hard()
     {
         PlayerPrefs.SetInt("difficulty", 3);
+        GameObject.Find("Canvas").GetComponent<AudioSource>().Play();
         SceneManager.LoadScene(sceneName: "GameScene");
     }
 

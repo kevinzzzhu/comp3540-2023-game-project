@@ -61,6 +61,8 @@ public class GameManager : MonoBehaviour
 
     public void InitGame()
     {
+        gameObject.GetComponent<AudioSource>().Play();
+
         floorManager.SetupScene(0);
 
         player = GameObject.Find("Player").GetComponent<PlayerController>();
@@ -100,6 +102,8 @@ public class GameManager : MonoBehaviour
             if (isLevelUp)
             {
                 Debug.Log("Level Up!");
+
+                gameObject.GetComponent<AudioSource>().Stop();
 
                 // Inactive game tutorial, active select property tutorial
                 if (tutorial == 1 && currentRound == 2)

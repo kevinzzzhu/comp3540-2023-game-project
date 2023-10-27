@@ -56,6 +56,7 @@ public class WeaponController : MonoBehaviour {
 
     private IEnumerator AutoFire()
     {
+
         // while (isFiring)
         // {
         //     foreach (Weapon weapon in currentWeapons)
@@ -74,6 +75,7 @@ public class WeaponController : MonoBehaviour {
 
         while (isFiring)
         {
+            GameObject.Find("FireBullet").GetComponent<AudioSource>().Play();
             foreach (Weapon weapon in currentWeapons)
             {
                 // get index of current weapon

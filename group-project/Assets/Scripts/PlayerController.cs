@@ -85,7 +85,7 @@ public class PlayerController : MonoBehaviour
         Vector2 moveDirection = new Vector2(horizontalInput, verticalInput).normalized;
 
         // Apply the movement to the Rigidbody2D.
-        rb.velocity = moveDirection * moveSpeed;
+        rb.velocity = moveDirection * System.Math.Max(0, moveSpeed);
 
         // Optionally, you can flip the player sprite based on the direction.
         if (moveDirection.x < 0)

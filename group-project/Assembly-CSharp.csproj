@@ -74,11 +74,14 @@
     <Compile Include="Assets\Scripts\Weapon&amp;Item\WeaponController.cs" />
     <Compile Include="Assets\Scripts\SpawnManager.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Item.cs" />
+    <Compile Include="Assets\Scripts\NextRoundSound.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\Rotate1After.cs" />
+    <Compile Include="Assets\Scripts\RefreshBuySell.cs" />
     <Compile Include="Assets\Scripts\HealthBarTopLeftUI.cs" />
     <Compile Include="Assets\Scripts\DestroyOutOfBound.cs" />
     <Compile Include="Assets\Scripts\MoveEnemyBullet.cs" />
     <Compile Include="Assets\Scripts\Store\SequentialAnim2.cs" />
+    <Compile Include="Assets\Scripts\InventoryChoosen.cs" />
     <Compile Include="Assets\Scripts\Store\StoreManager.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\Rotate3After.cs" />
     <Compile Include="Assets\Scripts\FloorManager.cs" />
@@ -86,12 +89,19 @@
     <Compile Include="Assets\Scripts\RemainOutOfBound.cs" />
     <Compile Include="Assets\Scripts\Weapon&amp;Item\Rarity.cs" />
     <Compile Include="Assets\Scripts\Attribute Selection\UpdateStatus.cs" />
+    <Compile Include="Assets\Scripts\FireBulletSound.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\Free Pack\Tropical Moments\Tropical Moments readme.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
+    <None Include="Assets\Free Pack\Rock Stingers Pack\Unity Readme.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets\Free Pack\Door SFX Pack\Readme.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
+    <None Include="Assets\Free Pack\Metal Loop Pack\readme Unity.txt" />
+    <None Include="Assets\ShootingSound\ReadMe.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
+    <None Include="Assets\Free Pack\Rock Loops Pack\Unity Readme.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
@@ -102,7 +112,9 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
+    <None Include="Assets\RpgBgmLobby\ReadMe.txt" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+    <None Include="Assets\AsiaTensionBGM\ReadMe.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\AssetStore\UI\Modular Cards DEMO\Documentation.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />

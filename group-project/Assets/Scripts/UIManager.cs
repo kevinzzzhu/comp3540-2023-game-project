@@ -32,6 +32,11 @@ public class UIManager : MonoBehaviour
         critDmg.text = playerController.criticalDamage.ToString() + "%";
     }
 
+    public void selectButton()
+    {
+        gameObject.GetComponent<AudioSource>().Play();
+    }
+
     // update stats from increase
     //public void UpdateFromNew()
     //{

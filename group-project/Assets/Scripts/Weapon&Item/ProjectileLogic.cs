@@ -11,6 +11,7 @@ public class ProjectileLogic : MonoBehaviour
     {
         if (collision.CompareTag("Enemy")) 
         {
+            GameObject.Find("BulletHit").GetComponent<AudioSource>().Play();
             Enemy enemy = collision.GetComponent<Enemy>();
 
             if (enemy)
